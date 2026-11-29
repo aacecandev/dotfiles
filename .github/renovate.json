@@ -59,12 +59,6 @@
       "semanticCommitScope": "docker"
     },
     {
-      "description": "mise resolves luajit and vim to its conda backend, which names no channel; look them up on conda-forge.",
-      "matchManagers": ["mise"],
-      "matchDatasources": ["conda"],
-      "registryUrls": ["https://api.anaconda.org/package/conda-forge/"]
-    },
-    {
       "description": "Major upgrades wait for approval on the Dependency Dashboard.",
       "matchUpdateTypes": ["major"],
       "dependencyDashboardApproval": true

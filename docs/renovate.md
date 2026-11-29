@@ -17,9 +17,6 @@ App, and opens one pull request per update.
 | `.github/workflows/renovate.yml` | Runs Renovate every Monday at 04:00 UTC, on demand, and when a Dependency Dashboard checkbox is ticked |
 | `.github/renovate.json` | Renovate config: the managers above and the automerge rules below |
 
-mise installs some tools (`luajit`, `vim`) from its `conda` backend, which
-names no channel; a package rule points those lookups at conda-forge.
-
 A sheldon plugin is only detected when its `tag =` line comes right after its
 `github =` line, as in the existing entries.
 
