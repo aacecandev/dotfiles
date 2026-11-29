@@ -3,7 +3,7 @@
 [tools]
 7zip = "26.06"
 ansible = "14.6.0"
-bat = "0.26.1"
+bat = "0.27.0"
 bun = "1.4.5"
 delta = "0.23.0"
 direnv = "2.38.2"
