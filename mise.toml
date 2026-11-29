@@ -13,6 +13,7 @@
 "~/.config/zsh/completion.zsh" = { source = ".config/zsh/completion.zsh", mode = "symlink" }
 "~/.config/zsh/functions.zsh" = { source = ".config/zsh/functions.zsh", mode = "symlink" }
 "~/.config/zsh/functions_fzf.zsh" = { source = ".config/zsh/functions_fzf.zsh", mode = "symlink" }
+"~/.config/zsh/functions_gpu.zsh" = { source = ".config/zsh/functions_gpu.zsh", mode = "symlink" }
 "~/.config/zsh/keybindings.zsh" = { source = ".config/zsh/keybindings.zsh", mode = "symlink" }
 # zsh completions directory: symlink it so completion.zsh can add it to FPATH.
 "~/.config/zsh/completions" = { source = ".config/zsh/completions", mode = "symlink" }

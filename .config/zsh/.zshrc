@@ -50,6 +50,7 @@ export STARSHIP_CONFIG="${XDG_CONFIG_HOME}/starship/starship.toml"
 DEFAULT_SOURCES=(
     "${ZDOTDIR}/functions.zsh"
     "${ZDOTDIR}/functions_fzf.zsh"
+    "${ZDOTDIR}/functions_gpu.zsh"
     "${ZDOTDIR}/keybindings.zsh"
     "${HOME}/.aliases_custom"
     "${HOME}/.aliases_work"
