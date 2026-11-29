@@ -179,8 +179,9 @@ bindkey -- "${keys[End]}"             .end-of-line
 bindkey -- "${keys[Insert]}"          .overwrite-mode
 bindkey -- "${keys[Backspace]}"       .backward-delete-char
 bindkey -- "${keys[Delete]}"          .delete-char
-bindkey -- "${keys[Up]}"              .up-line-or-history
-bindkey -- "${keys[Down]}"            .down-line-or-history
+# Up/Down are left to zsh-autocomplete (loaded earlier by sheldon): Down
+# opens the completion menu, Up the history menu. Rebinding them here to
+# .up/.down-line-or-history would disable both.
 bindkey -- "${keys[Left]}"            .backward-char
 bindkey -- "${keys[Right]}"           .forward-char
 bindkey -- "${keys[PageUp]}"          .beginning-of-buffer-or-history
