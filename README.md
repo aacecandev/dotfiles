@@ -154,6 +154,6 @@ docker run -it --rm dotfiles   # already bootstrapped; opens zsh; exit removes i
 | `.config/git/ignore` | Global gitignore (patterns ignored in every repo) |
 | `install.sh` | Entry point that installs mise and runs bootstrap |
 | `tests/` | End-to-end test runner (`run.sh`), in-container steps (`container.sh`), and post-install checks (`checks.sh`) |
-| `docs/` | Guides: private settings in `mise.local.toml`, `GITHUB_TOKEN` for the tests, Neovim shortcuts |
+| `docs/` | Guides: private settings in `mise.local.toml`, `GITHUB_TOKEN` for the tests, Neovim shortcuts, GPU passthrough |
 | `mise.local.toml.example` | Template to copy into the untracked `mise.local.toml` |
 | `logs/` | Test run logs and `errors.log` (git-ignored) |
