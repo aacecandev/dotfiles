@@ -7,8 +7,8 @@ system packages, pinned CLI tools, shell, prompt, editors, and fonts.
 ## What it sets up
 
 - **System packages** (apt): `build-essential`, `curl`, `fontconfig`, `git`,
-  `unzip`, `zsh`, and TLS roots.
-- **Pinned tools** (mise `[tools]`): Neovim, Vim, Starship, Node (which
+  `unzip`, `vim`, `zsh`, and TLS roots.
+- **Pinned tools** (mise `[tools]`): Neovim, Starship, Node (which
   provides `npm` and `npx`), Go, and k9s (built from source by mise's `go:`
   backend). Every tool is pinned to an exact version for reproducibility.
 - **Shell**: `zsh` with Starship as the prompt (Catppuccin Mocha) and plugins
