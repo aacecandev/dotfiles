@@ -4719,9 +4719,9 @@ specifiers = ["1.38.0"]
 uv = { path = "locks/yamllint/1.38.0", digest = "sha256:c85abd8cd783a01142f24bfe881f39d912ba2d059d1558135ee720bd1951dbfd" }
 
 [[tools.yarn]]
-version = "4.18.1"
+version = "4.19.0"
 backend = "vfox:jdx/vfox-yarn"
-specifiers = ["4.18.1"]
+specifiers = ["4.19.0"]
 
 [[tools.zig]]
 version = "0.17.1"
