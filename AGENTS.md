@@ -79,7 +79,7 @@ pulls.
 | `install.sh` | POSIX entry point: prerequisites, mise, `mise bootstrap` |
 | `Dockerfile` | Disposable Ubuntu 26.04 image (pinned by digest) used to test the bootstrap |
 | `tests/` | `run.sh` (host-side runner), `container.sh` (in-container steps and idempotence diff), `checks.sh` (in-container assertions) |
-| `docs/` | Guides: `private-settings.md` (required `mise.local.toml` vars), `github-token.md` (test setup), `renovate.md` (version updates, GitHub App setup), `neovim-shortcuts.md` (custom Neovim keymaps) |
+| `docs/` | Guides: `private-settings.md` (required `mise.local.toml` vars), `github-token.md` (test setup), `renovate.md` (version updates, GitHub App setup), `neovim-shortcuts.md` (custom Neovim keymaps), `gpu-passthrough.md` (`bind-gpu-vfio` / `unbind-gpu-vfio`) |
 | `mise.local.toml` | Git-ignored, machine-local: private `[vars]` and the encrypted `GITHUB_TOKEN`. Never commit it; only the owner writes it |
 | `mise.local.toml.example` | Tracked, commented template for `mise.local.toml`; lists every private var with a placeholder |
 | `logs/` | Test run logs and `errors.log`; git-ignored, never commit its contents |
@@ -95,7 +95,7 @@ Each kind of change belongs in one place:
   a `[dotfiles]` entry in `mise.toml`. Do not drop new files at the repository
   root.
 - **Shell functions** go in `.config/zsh/functions.zsh` (fzf helpers in
-  `functions_fzf.zsh`), not inline in `.zshrc`. A new `.config/zsh/*.zsh`
+  `functions_fzf.zsh`, GPU passthrough in `functions_gpu.zsh`), not inline in `.zshrc`. A new `.config/zsh/*.zsh`
   file needs its own `[dotfiles]` symlink entry in `mise.toml`.
 - **Post-install steps** (downloads, plugin installs) go in
   `[bootstrap.hooks.*]` in `mise.toml`, not in `install.sh`.
