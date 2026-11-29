@@ -15,7 +15,7 @@ App, and opens one pull request per update.
 | File | Purpose |
 | --- | --- |
 | `.github/workflows/renovate.yml` | Runs Renovate every Monday at 04:00 UTC, on demand, and when a Dependency Dashboard checkbox is ticked |
-| `.github/renovate.json` | Renovate config: the managers above, nothing else |
+| `.github/renovate.json` | Renovate config: the managers above and the automerge rules below |
 
 A sheldon plugin is only detected when its `tag =` line comes right after its
 `github =` line, as in the existing entries.
@@ -29,6 +29,22 @@ There is no hourly PR limit (`prHourlyLimit: 0`) and no Renovate-side time
 window: the workflow's cron decides when Renovate runs. At most 10 Renovate
 pull requests are open at once (`prConcurrentLimit`); the rest wait on the
 dashboard until one is merged or closed.
+
+## Automerge
+
+Patch updates merge on their own
+([`:automergePatch`](https://docs.renovatebot.com/presets-default/#automergepatch),
+through a pull request:
+[`:automergePr`](https://docs.renovatebot.com/presets-default/#automergepr)).
+Patch and minor releases of one dependency share a single pull request
+([`:combinePatchMinorReleases`](https://docs.renovatebot.com/presets-default/#combinepatchminorreleases));
+such a combined pull request counts as minor and waits for a manual merge,
+like every minor and major update.
+
+No status checks run on pull requests, and Renovate only automerges green
+branches, so `ignoreTests: true` lets it merge without checks. Automerged
+patches reach `main`, and the next bootstrap, untested: if one breaks a
+machine, revert its commit and run the Docker test.
 
 ## GitHub App setup
 

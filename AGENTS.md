@@ -251,7 +251,8 @@ versions pinned in `.config/mise/config.toml`, `.pre-commit-config.yaml`,
 `RENOVATE_APP_PRIVATE_KEY`); the App setup and
 permissions are in [docs/renovate.md](docs/renovate.md). Keep each sheldon
 plugin's `tag =` line right after its `github =` line, or Renovate will not
-see it. Review and merge them like any other tool upgrade.
+see it. Patch-only PRs automerge without checks (`ignoreTests`); review and
+merge the rest like any other tool upgrade.
 
 ## Commits, review, and delivery
 
