@@ -1,18 +1,18 @@
 #!/usr/bin/env sh
 # tests/run.sh — End-to-end test of the dotfiles in a disposable container.
-#   1. Build the image with docker buildx (BuildKit cache, live progress).
-#   2. Run tests/container.sh in one `docker run -it --rm` session: install.sh,
-#      install.sh again (idempotence), then tests/checks.sh. All output
-#      streams live to the terminal.
+#   1. Build the image with docker buildx (BuildKit cache, live progress); the
+#      build runs install.sh, so build.log holds the first install.
+#   2. Run tests/container.sh in one `docker run -it --rm` session: install.sh
+#      again (idempotence), then tests/checks.sh. All output streams live to
+#      the terminal.
 # Logs go to logs/<UTC timestamp>/; any failure is collected in errors.log.
 # Usage:
 #   sh tests/run.sh
 set -u
 
 root="$(cd "$(dirname "$0")/.." && pwd)"
-# Unique tag per run so parallel runs never replace each other's image; the
-# shared dotfiles-test tag is kept for manual inspection (AGENTS.md).
-image="dotfiles-test:$$"
+# Single image tag, kept after the run for manual inspection (AGENTS.md).
+image="dotfiles-test"
 container="dotfiles-test-$$"
 log_dir="$root/logs/$(date -u +%Y%m%dT%H%M%SZ)"
 errors="$log_dir/errors.log"
@@ -20,7 +20,6 @@ mkdir -p "$log_dir"
 
 cleanup() {
     docker rm -f "$container" >/dev/null 2>&1 || true
-    docker image rm "$image" >/dev/null 2>&1 || true
 }
 # On Ctrl-C or kill, stop the run (exit fires the EXIT trap).
 trap cleanup EXIT
@@ -37,7 +36,9 @@ record() {
 # file because a pipeline returns tee's status.
 printf '==> build\n'
 {
-    docker buildx build --load --tag "$image" --tag dotfiles-test "$root"
+    # GITHUB_TOKEN goes in as a build secret, by name, never as a build arg.
+    docker buildx build --load --secret id=GITHUB_TOKEN,env=GITHUB_TOKEN \
+        --tag "$image" "$root"
     echo $? >"$log_dir/.build.rc"
 } 2>&1 | tee "$log_dir/build.log"
 rc="$(cat "$log_dir/.build.rc")"

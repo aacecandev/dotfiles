@@ -100,14 +100,15 @@ For a manual check on aarch64, `mise run test:arm64` registers QEMU emulation
 and opens an interactive Termux shell with this checkout mounted read-only at
 `~/dotfiles`. It runs privileged containers and is not part of CI.
 
-It builds the image with `docker buildx`, then runs `tests/container.sh` in
-one `docker run -it --rm` session, with every step's output streamed live. Inside the container it
-seeds a pre-existing `~/.config/nvim`, runs `install.sh`, runs it again and
-compares the deployed state (idempotence), then runs `tests/checks.sh`: every
+It builds the image with `docker buildx`; the build runs `install.sh`, so the
+image starts fully bootstrapped.
+It then runs `tests/container.sh` in one `docker run -it --rm` session, with
+every step's output streamed live. Inside the container it runs `install.sh`
+again and compares the deployed state (idempotence), then runs
+`tests/checks.sh`: every
 `[dotfiles]` entry applied, every pinned tool installed, apt commands, login
-shell, clean zsh startup, zsh plugins, Vim and Neovim headless, the nvim
-backup, Nerd Fonts, and the git config template. Each run writes its logs to
-`logs/<UTC timestamp>/` (`build.log`, `install.log`, `reinstall.log`,
+shell, clean zsh startup, zsh plugins, Vim and Neovim headless, Nerd Fonts, and the git config template. Each run writes its logs to
+`logs/<UTC timestamp>/` (`build.log` with the first install, `reinstall.log`,
 `idempotence.log`, `checks.log`); any failure is
 collected in `errors.log` there and the script exits non-zero. `logs/` is
 git-ignored.
@@ -122,11 +123,16 @@ commit with the next [semantic version](https://semver.org) based on the
 `feat` bumps minor, and `fix` or `perf` bumps patch. Other commit types do not
 create a tag.
 
-To explore a bootstrapped container by hand:
+To explore a bootstrapped container by hand, build the image yourself. The
+build runs `install.sh`, so it needs `GITHUB_TOKEN` passed as a BuildKit
+secret. A plain `docker build -t dotfiles .` gets no token: the bootstrap
+then calls the GitHub API unauthenticated, runs out of rate limit, and the
+build fails. The secret is mounted only for the `RUN install.sh` step and is
+never stored in a layer or the image history:
 
 ```sh
-docker build -t dotfiles .
-docker run -it --rm dotfiles   # bootstraps, then opens zsh; exit removes it
+mise exec -- docker buildx build --load --secret id=GITHUB_TOKEN,env=GITHUB_TOKEN -t dotfiles .
+docker run -it --rm dotfiles   # already bootstrapped; opens zsh; exit removes it
 ```
 
 ## Layout

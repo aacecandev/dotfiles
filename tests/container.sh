@@ -1,10 +1,10 @@
 #!/usr/bin/env sh
 # tests/container.sh — Runs INSIDE the test container, started by tests/run.sh
 # with `docker run -it`; never run it on the host.
-#   1. Seed a pre-existing ~/.config/nvim, as on a machine being migrated.
-#   2. Run install.sh, then snapshot the deployed state.
-#   3. Run install.sh again and compare: the bootstrap must be idempotent.
-#   4. Run tests/checks.sh.
+# The image build already ran install.sh (see the Dockerfile).
+#   1. Snapshot the deployed state.
+#   2. Run install.sh again and compare: the bootstrap must be idempotent.
+#   3. Run tests/checks.sh.
 # Every step streams its output live and also writes it to
 # $LOG_DIR/<step>.log; failures are collected in $LOG_DIR/errors.log.
 set -u
@@ -50,12 +50,6 @@ snapshot() {
     } >"$1"
 }
 
-# The pre-dotfiles hook must move this directory to ~/.config/nvim.bak
-# (asserted in tests/checks.sh).
-mkdir -p "$HOME/.config/nvim"
-echo 'user config that must survive' >"$HOME/.config/nvim/pre-existing"
-
-step install sh install.sh
 snapshot "$log_dir/state.install"
 step reinstall sh install.sh
 snapshot "$log_dir/state.reinstall"

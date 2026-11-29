@@ -72,6 +72,8 @@ git_credential_url = "" # host URL whose credentials use `helper = store`
 "apt:fontconfig" = "latest" # provides fc-cache for the Nerd Fonts hook
 "apt:git" = "latest"
 "apt:build-essential" = "latest"
+"apt:pkg-config" = "latest" # lets source builds (lua) find system libraries
+"apt:libreadline-dev" = "latest" # readline line editing for the lua REPL
 "apt:zsh" = "latest"
 "apt:unzip" = "latest"
 "apt:trash-cli" = "latest"

@@ -22,8 +22,8 @@ pre-commit run --files <path> [<path> ...]
 pre-commit run shellcheck --files install.sh
 
 # End-to-end test in a disposable container (never on the host):
-# buildx build, then one `docker run -it --rm` with live output: install,
-# reinstall + state diff (idempotence), then tests/checks.sh.
+# buildx build (runs install.sh), then one `docker run -it --rm` with live
+# output: reinstall + state diff (idempotence), then tests/checks.sh.
 # Logs land in logs/<UTC timestamp>/; failures are collected in errors.log.
 # Requires GITHUB_TOKEN age-encrypted in mise.local.toml; see docs/github-token.md.
 mise exec -- sh tests/run.sh
@@ -31,8 +31,8 @@ mise exec -- sh tests/run.sh
 # Interactive aarch64 Termux shell under QEMU (manual, privileged)
 mise run test:arm64
 
-# Inspect a bootstrapped container interactively
-# (bootstraps, then opens a login zsh; exit or Ctrl+D removes the container)
+# Inspect a bootstrapped container interactively (the image is already
+# bootstrapped; opens a login zsh; exit or Ctrl+D removes the container)
 docker run -it --rm dotfiles-test
 
 # Format Neovim Lua config (uses .config/nvim/stylua.toml)

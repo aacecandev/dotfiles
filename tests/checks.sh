@@ -55,9 +55,10 @@ for tool in mise starship sheldon nvim vim node; do
 done
 
 # Commands from the apt packages in [bootstrap.packages].
-for tool in zsh git curl unzip fc-cache trash gcc make; do
+for tool in zsh git curl unzip fc-cache trash gcc make pkg-config; do
     check "apt package command: $tool" command -v "$tool"
 done
+check 'apt package: libreadline-dev (found by pkg-config)' pkg-config --exists readline
 
 login_shell="$(getent passwd "$(id -un)" | cut -d: -f7)"
 check "login shell is /usr/bin/zsh (got: $login_shell)" test "$login_shell" = /usr/bin/zsh
@@ -84,11 +85,7 @@ check 'vim loads ~/.vimrc headless' zsh -lic 'vim -E -s -u ~/.vimrc +qall'
 # Neovim starts headless and installs the plugins pinned in lazy-lock.json.
 check 'nvim restores plugins from lazy-lock.json' zsh -lic 'nvim --headless "+Lazy! restore" +qa'
 
-# The pre-dotfiles hook backs up a real ~/.config/nvim before symlinking it.
-# tests/container.sh seeds that directory with a marker file before install.
-check 'pre-dotfiles hook backed up an existing ~/.config/nvim' \
-    test -f "$HOME/.config/nvim.bak/pre-existing"
-check 'nvim config dir is a symlink after the backup' test -L "$HOME/.config/nvim"
+check 'nvim config dir is a symlink' test -L "$HOME/.config/nvim"
 
 for font in Hack JetBrainsMono FiraCode; do
     check "Nerd Font installed: $font" sh -c "ls \"\$HOME/.local/share/fonts/$font\"*.ttf"
