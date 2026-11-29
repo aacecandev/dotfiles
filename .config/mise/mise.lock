@@ -846,77 +846,6 @@ url = "https://github.com/cli/cli/releases/download/v2.106.0/gh_2.106.0_windows_
 url_api = "https://api.github.com/repos/cli/cli/releases/assets/793445150"
 provenance = "github-attestations"
 
-[[tools."github:helmfile/helmfile"]]
-version = "1.8.6"
-backend = "github:helmfile/helmfile"
-specifiers = ["1.8.6"]
-
-[tools."github:helmfile/helmfile"."platforms.linux-arm64"]
-checksum = "sha256:99badd01aeff4e0478e925f2d10c3307a4e9ce0630033c4a77629bdcaf27760d"
-url = "https://github.com/helmfile/helmfile/releases/download/v1.8.6/helmfile_1.8.6_linux_arm64.tar.gz"
-url_api = "https://api.github.com/repos/helmfile/helmfile/releases/assets/803682870"
-provenance = "github-attestations"
-
-[tools."github:helmfile/helmfile"."platforms.linux-arm64-musl"]
-checksum = "sha256:99badd01aeff4e0478e925f2d10c3307a4e9ce0630033c4a77629bdcaf27760d"
-url = "https://github.com/helmfile/helmfile/releases/download/v1.8.6/helmfile_1.8.6_linux_arm64.tar.gz"
-url_api = "https://api.github.com/repos/helmfile/helmfile/releases/assets/803682870"
-provenance = "github-attestations"
-
-[tools."github:helmfile/helmfile"."platforms.linux-x64"]
-checksum = "sha256:2018c1c2a9a5f113f298565ad65199bde2a9c8f9b417a5237d998e55a8fd157b"
-url = "https://github.com/helmfile/helmfile/releases/download/v1.8.6/helmfile_1.8.6_linux_amd64.tar.gz"
-url_api = "https://api.github.com/repos/helmfile/helmfile/releases/assets/803683031"
-provenance = "github-attestations"
-
-[tools."github:helmfile/helmfile"."platforms.linux-x64-baseline"]
-checksum = "sha256:2018c1c2a9a5f113f298565ad65199bde2a9c8f9b417a5237d998e55a8fd157b"
-url = "https://github.com/helmfile/helmfile/releases/download/v1.8.6/helmfile_1.8.6_linux_amd64.tar.gz"
-url_api = "https://api.github.com/repos/helmfile/helmfile/releases/assets/803683031"
-provenance = "github-attestations"
-
-[tools."github:helmfile/helmfile"."platforms.linux-x64-musl"]
-checksum = "sha256:2018c1c2a9a5f113f298565ad65199bde2a9c8f9b417a5237d998e55a8fd157b"
-url = "https://github.com/helmfile/helmfile/releases/download/v1.8.6/helmfile_1.8.6_linux_amd64.tar.gz"
-url_api = "https://api.github.com/repos/helmfile/helmfile/releases/assets/803683031"
-provenance = "github-attestations"
-
-[tools."github:helmfile/helmfile"."platforms.linux-x64-musl-baseline"]
-checksum = "sha256:2018c1c2a9a5f113f298565ad65199bde2a9c8f9b417a5237d998e55a8fd157b"
-url = "https://github.com/helmfile/helmfile/releases/download/v1.8.6/helmfile_1.8.6_linux_amd64.tar.gz"
-url_api = "https://api.github.com/repos/helmfile/helmfile/releases/assets/803683031"
-provenance = "github-attestations"
-
-[tools."github:helmfile/helmfile"."platforms.macos-arm64"]
-checksum = "sha256:1f36688ab92407f2eaf0fdd2f2daeefadc202d62790e56f629c833c794c751e8"
-url = "https://github.com/helmfile/helmfile/releases/download/v1.8.6/helmfile_1.8.6_darwin_arm64.tar.gz"
-url_api = "https://api.github.com/repos/helmfile/helmfile/releases/assets/803682873"
-provenance = "github-attestations"
-
-[tools."github:helmfile/helmfile"."platforms.macos-x64"]
-checksum = "sha256:78bc66043b6706675b23facc0cfb36d9a2930d63ac0368e9664c49a199c5bdb0"
-url = "https://github.com/helmfile/helmfile/releases/download/v1.8.6/helmfile_1.8.6_darwin_amd64.tar.gz"
-url_api = "https://api.github.com/repos/helmfile/helmfile/releases/assets/803682866"
-provenance = "github-attestations"
-
-[tools."github:helmfile/helmfile"."platforms.macos-x64-baseline"]
-checksum = "sha256:78bc66043b6706675b23facc0cfb36d9a2930d63ac0368e9664c49a199c5bdb0"
-url = "https://github.com/helmfile/helmfile/releases/download/v1.8.6/helmfile_1.8.6_darwin_amd64.tar.gz"
-url_api = "https://api.github.com/repos/helmfile/helmfile/releases/assets/803682866"
-provenance = "github-attestations"
-
-[tools."github:helmfile/helmfile"."platforms.windows-x64"]
-checksum = "sha256:14ee9efcb0b7ae431d40ea5cdbe52a45975ed5035c968c6f57ae55ddfd21049c"
-url = "https://github.com/helmfile/helmfile/releases/download/v1.8.6/helmfile_1.8.6_windows_amd64.tar.gz"
-url_api = "https://api.github.com/repos/helmfile/helmfile/releases/assets/803683024"
-provenance = "github-attestations"
-
-[tools."github:helmfile/helmfile"."platforms.windows-x64-baseline"]
-checksum = "sha256:14ee9efcb0b7ae431d40ea5cdbe52a45975ed5035c968c6f57ae55ddfd21049c"
-url = "https://github.com/helmfile/helmfile/releases/download/v1.8.6/helmfile_1.8.6_windows_amd64.tar.gz"
-url_api = "https://api.github.com/repos/helmfile/helmfile/releases/assets/803683024"
-provenance = "github-attestations"
-
 [[tools.glab]]
 version = "1.133.0"
 backend = "gitlab:gitlab-org/cli"
@@ -1276,6 +1205,77 @@ url_api = "https://api.github.com/repos/norwoodj/helm-docs/releases/assets/17832
 checksum = "sha256:3c54fd78d99e2769cf83a0faf12cf6cd4de1cac6ed7bee8d908a2c8fc23f538c"
 url = "https://github.com/norwoodj/helm-docs/releases/download/v1.14.2/helm-docs_1.14.2_Windows_x86_64.tar.gz"
 url_api = "https://api.github.com/repos/norwoodj/helm-docs/releases/assets/178327219"
+
+[[tools.helmfile]]
+version = "1.8.6"
+backend = "packslip:github.com/helmfile/helmfile"
+specifiers = ["1.8.6"]
+
+[tools.helmfile."platforms.linux-arm64"]
+checksum = "sha256:99badd01aeff4e0478e925f2d10c3307a4e9ce0630033c4a77629bdcaf27760d"
+url = "https://github.com/helmfile/helmfile/releases/download/v1.8.6/helmfile_1.8.6_linux_arm64.tar.gz"
+signer = "sigstore-oidc:https://github.com/helmfile/helmfile/.github/workflows/releaser.yaml"
+repository_ids = { repository = "474521466" }
+
+[tools.helmfile."platforms.linux-arm64-musl"]
+checksum = "sha256:99badd01aeff4e0478e925f2d10c3307a4e9ce0630033c4a77629bdcaf27760d"
+url = "https://github.com/helmfile/helmfile/releases/download/v1.8.6/helmfile_1.8.6_linux_arm64.tar.gz"
+signer = "sigstore-oidc:https://github.com/helmfile/helmfile/.github/workflows/releaser.yaml"
+repository_ids = { repository = "474521466" }
+
+[tools.helmfile."platforms.linux-x64"]
+checksum = "sha256:2018c1c2a9a5f113f298565ad65199bde2a9c8f9b417a5237d998e55a8fd157b"
+url = "https://github.com/helmfile/helmfile/releases/download/v1.8.6/helmfile_1.8.6_linux_amd64.tar.gz"
+signer = "sigstore-oidc:https://github.com/helmfile/helmfile/.github/workflows/releaser.yaml"
+repository_ids = { repository = "474521466" }
+
+[tools.helmfile."platforms.linux-x64-baseline"]
+checksum = "sha256:2018c1c2a9a5f113f298565ad65199bde2a9c8f9b417a5237d998e55a8fd157b"
+url = "https://github.com/helmfile/helmfile/releases/download/v1.8.6/helmfile_1.8.6_linux_amd64.tar.gz"
+signer = "sigstore-oidc:https://github.com/helmfile/helmfile/.github/workflows/releaser.yaml"
+repository_ids = { repository = "474521466" }
+
+[tools.helmfile."platforms.linux-x64-musl"]
+checksum = "sha256:2018c1c2a9a5f113f298565ad65199bde2a9c8f9b417a5237d998e55a8fd157b"
+url = "https://github.com/helmfile/helmfile/releases/download/v1.8.6/helmfile_1.8.6_linux_amd64.tar.gz"
+signer = "sigstore-oidc:https://github.com/helmfile/helmfile/.github/workflows/releaser.yaml"
+repository_ids = { repository = "474521466" }
+
+[tools.helmfile."platforms.linux-x64-musl-baseline"]
+checksum = "sha256:2018c1c2a9a5f113f298565ad65199bde2a9c8f9b417a5237d998e55a8fd157b"
+url = "https://github.com/helmfile/helmfile/releases/download/v1.8.6/helmfile_1.8.6_linux_amd64.tar.gz"
+signer = "sigstore-oidc:https://github.com/helmfile/helmfile/.github/workflows/releaser.yaml"
+repository_ids = { repository = "474521466" }
+
+[tools.helmfile."platforms.macos-arm64"]
+checksum = "sha256:1f36688ab92407f2eaf0fdd2f2daeefadc202d62790e56f629c833c794c751e8"
+url = "https://github.com/helmfile/helmfile/releases/download/v1.8.6/helmfile_1.8.6_darwin_arm64.tar.gz"
+signer = "sigstore-oidc:https://github.com/helmfile/helmfile/.github/workflows/releaser.yaml"
+repository_ids = { repository = "474521466" }
+
+[tools.helmfile."platforms.macos-x64"]
+checksum = "sha256:78bc66043b6706675b23facc0cfb36d9a2930d63ac0368e9664c49a199c5bdb0"
+url = "https://github.com/helmfile/helmfile/releases/download/v1.8.6/helmfile_1.8.6_darwin_amd64.tar.gz"
+signer = "sigstore-oidc:https://github.com/helmfile/helmfile/.github/workflows/releaser.yaml"
+repository_ids = { repository = "474521466" }
+
+[tools.helmfile."platforms.macos-x64-baseline"]
+checksum = "sha256:78bc66043b6706675b23facc0cfb36d9a2930d63ac0368e9664c49a199c5bdb0"
+url = "https://github.com/helmfile/helmfile/releases/download/v1.8.6/helmfile_1.8.6_darwin_amd64.tar.gz"
+signer = "sigstore-oidc:https://github.com/helmfile/helmfile/.github/workflows/releaser.yaml"
+repository_ids = { repository = "474521466" }
+
+[tools.helmfile."platforms.windows-x64"]
+checksum = "sha256:14ee9efcb0b7ae431d40ea5cdbe52a45975ed5035c968c6f57ae55ddfd21049c"
+url = "https://github.com/helmfile/helmfile/releases/download/v1.8.6/helmfile_1.8.6_windows_amd64.tar.gz"
+signer = "sigstore-oidc:https://github.com/helmfile/helmfile/.github/workflows/releaser.yaml"
+repository_ids = { repository = "474521466" }
+
+[tools.helmfile."platforms.windows-x64-baseline"]
+checksum = "sha256:14ee9efcb0b7ae431d40ea5cdbe52a45975ed5035c968c6f57ae55ddfd21049c"
+url = "https://github.com/helmfile/helmfile/releases/download/v1.8.6/helmfile_1.8.6_windows_amd64.tar.gz"
+signer = "sigstore-oidc:https://github.com/helmfile/helmfile/.github/workflows/releaser.yaml"
+repository_ids = { repository = "474521466" }
 
 [[tools.k9s]]
 version = "0.51.0"
