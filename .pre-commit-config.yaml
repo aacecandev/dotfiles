@@ -1,5 +1,7 @@
 ---
 default_stages: [pre-commit, pre-push]
+default_language_version:
+  node: system # nodeenv cannot parse prerelease Node versions; use mise Node
 
 repos:
   - repo: https://github.com/pre-commit/pre-commit-hooks
