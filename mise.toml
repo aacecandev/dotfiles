@@ -15,6 +15,7 @@
 "~/.config/zsh/functions_fzf.zsh" = { source = ".config/zsh/functions_fzf.zsh", mode = "symlink" }
 "~/.config/zsh/functions_gpu.zsh" = { source = ".config/zsh/functions_gpu.zsh", mode = "symlink" }
 "~/.config/zsh/keybindings.zsh" = { source = ".config/zsh/keybindings.zsh", mode = "symlink" }
+"~/.config/zsh/aliases.zsh" = { source = ".config/zsh/aliases.zsh", mode = "symlink" }
 # zsh completions directory: symlink it so completion.zsh can add it to FPATH.
 "~/.config/zsh/completions" = { source = ".config/zsh/completions", mode = "symlink" }
 # Login shells read $ZDOTDIR/.zprofile, not ~/.zprofile; it carries mise's

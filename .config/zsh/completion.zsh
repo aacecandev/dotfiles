@@ -44,6 +44,7 @@ _comp_options+=(globdots) # With hidden files
 # Only work with the Zsh function vman
 # See $DOTFILES/zsh/scripts.zsh
 compdef vman="man"
+
 # Tell zsh to reuse the kubectl completion for kubecolor:
 compdef kubecolor=kubectl
 
