@@ -144,7 +144,7 @@ docker run -it --rm dotfiles   # already bootstrapped; opens zsh; exit removes i
 | `.config/zsh/.zshenv` | Environment for every zsh: `PATH`, XDG dirs, `ZDOTDIR` (deployed to `~/.zshenv`) |
 | `.config/zsh/.zprofile` | Login shells: mise shims (deployed to `~/.config/zsh`) |
 | `.config/zsh/.zshrc` | Interactive shells: mise activation, sheldon, Starship (deployed to `~/.config/zsh`) |
-| `.config/zsh/*.zsh` | Completion setup, keybindings, functions, fzf helpers (deployed to `~/.config/zsh`) |
+| `.config/zsh/*.zsh` | Completion setup, keybindings, functions, fzf helpers, aliases (deployed to `~/.config/zsh`) |
 | `.config/zsh/completions/` | Bundled completion functions, added to `fpath` |
 | `.config/sheldon/plugins.toml` | Zsh plugins (sheldon), pinned to release tags |
 | `.config/starship/starship.toml` | Prompt theme |
