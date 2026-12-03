@@ -14,6 +14,8 @@ opt.isfname:append("@-@")
 opt.laststatus = 3
 opt.list = true
 opt.listchars = "tab:»\\ ,extends:›,precedes:‹,nbsp:·,trail:·"
+opt.number = true -- absolute number on the cursor line
+opt.relativenumber = true -- relative distances on the other lines
 opt.scrolloff = 7
 opt.shiftwidth = 0
 opt.softtabstop = 2
