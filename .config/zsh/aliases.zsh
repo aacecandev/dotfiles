@@ -25,3 +25,16 @@ else
   alias ls="ls -GFa"
 fi
 alias l="ls"
+
+#===============================================================
+# kubernetes
+#===============================================================
+
+if command -v kubectl &>/dev/null; then
+  if command -v kubecolor &>/dev/null; then
+    alias k='kubecolor'
+    alias kubectl='kubecolor'
+  else
+    alias k='kubectl'
+  fi
+fi
