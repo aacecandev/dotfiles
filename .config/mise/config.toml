@@ -42,7 +42,7 @@ pre-commit = "4.7.0"
 # Interpreter mise needs to resolve pipx tool dependencies (ansible, yamllint).
 # Stay on 3.14: pyyaml 6.0.3 ships no 3.15 wheels yet. https://mise.jdx.dev/lang/python.html
 python = "3.14.10"
-rtk = "v1.2.1"
+rtk = "v1.3.0"
 sheldon = "0.8.5"
 shellcheck = "0.11.0"
 sops = "3.13.3"
