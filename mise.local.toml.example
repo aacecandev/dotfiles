@@ -26,6 +26,9 @@ git_email = "you@example.com"
 # ~/.git-credentials (helper = store).
 # git_credential_url = "https://git.example.com"
 
+# Optional: atuin sync server (shell history sync).
+# atuin_sync_address = "https://atuin.example.com"
+
 # Only needed to run tests/run.sh: GITHUB_TOKEN, age-encrypted.
 # Do not write it by hand; follow docs/github-token.md, which adds:
 # [settings]
