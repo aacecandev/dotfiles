@@ -32,6 +32,11 @@ setopt always_to_end
 eval "$(mise activate zsh)"
 # <<< mise:activate <<<
 
+# lig (terminal autocomplete) has a pre and a post hook: pre runs right after
+# mise puts it on PATH and before the plugins, post runs last in this file.
+# https://github.com/KevenGoncalves/lig
+(type lig &>/dev/null) && eval "$(lig init zsh pre)"
+
 # load zsh plugins via sheldon (so syntax highlighting wraps every widget)
 (type sheldon &>/dev/null) && eval "$(sheldon source)"
 
@@ -83,3 +88,6 @@ unset _zsh_start _zsh_end
 # unload zsh profiler
 # zprof 2>&1 >~/.zsh.profiling
 # zmodload -u zsh/zprof
+
+# lig post hook; must stay at the end of this file (see the pre hook above).
+(type lig &>/dev/null) && eval "$(lig init zsh post)"

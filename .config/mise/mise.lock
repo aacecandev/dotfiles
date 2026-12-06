@@ -175,6 +175,77 @@ uv = { path = "locks/ansible/14.6.0~0672620e", digest = "sha256:7f115230db1d5160
 [tools.ansible.options]
 expose = '["ansible-core"]'
 
+[[tools."aqua:jdx/usage"]]
+version = "6.12.1"
+backend = "aqua:jdx/usage"
+specifiers = ["6.12.1"]
+
+[tools."aqua:jdx/usage"."platforms.linux-arm64"]
+checksum = "sha256:455668f6f7055c5c40b9046089910344adb499d7a3621aa25d332cde6a749b8f"
+checksum_source = "mise-versions"
+url = "https://github.com/jdx/usage/releases/download/v6.12.1/usage-aarch64-unknown-linux-gnu.tar.gz"
+url_api = "https://api.github.com/repos/jdx/usage/releases/assets/615145910"
+
+[tools."aqua:jdx/usage"."platforms.linux-arm64-musl"]
+checksum = "sha256:da046ed28c02a18f48c46f00d3ae7b4448a8398eed664c92ae93f38d812c446f"
+checksum_source = "mise-versions"
+url = "https://github.com/jdx/usage/releases/download/v6.12.1/usage-aarch64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/jdx/usage/releases/assets/615145859"
+
+[tools."aqua:jdx/usage"."platforms.linux-x64"]
+checksum = "sha256:db25b616258fce61af2e07f1aa1c7ed33c7303a8a38abade121920b1dca86488"
+checksum_source = "mise-versions"
+url = "https://github.com/jdx/usage/releases/download/v6.12.1/usage-x86_64-unknown-linux-gnu.tar.gz"
+url_api = "https://api.github.com/repos/jdx/usage/releases/assets/615145657"
+
+[tools."aqua:jdx/usage"."platforms.linux-x64-baseline"]
+checksum = "sha256:db25b616258fce61af2e07f1aa1c7ed33c7303a8a38abade121920b1dca86488"
+checksum_source = "mise-versions"
+url = "https://github.com/jdx/usage/releases/download/v6.12.1/usage-x86_64-unknown-linux-gnu.tar.gz"
+url_api = "https://api.github.com/repos/jdx/usage/releases/assets/615145657"
+
+[tools."aqua:jdx/usage"."platforms.linux-x64-musl"]
+checksum = "sha256:10be12209c9ed33781cb93ab17685a8966fa7ab049bf5c7d34b7d231de5aec33"
+checksum_source = "mise-versions"
+url = "https://github.com/jdx/usage/releases/download/v6.12.1/usage-x86_64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/jdx/usage/releases/assets/615145318"
+
+[tools."aqua:jdx/usage"."platforms.linux-x64-musl-baseline"]
+checksum = "sha256:10be12209c9ed33781cb93ab17685a8966fa7ab049bf5c7d34b7d231de5aec33"
+checksum_source = "mise-versions"
+url = "https://github.com/jdx/usage/releases/download/v6.12.1/usage-x86_64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/jdx/usage/releases/assets/615145318"
+
+[tools."aqua:jdx/usage"."platforms.macos-arm64"]
+checksum = "sha256:1f01fb6abe27e5e510778568ae8604720d42986bbeee9ac8cda52c659b84914f"
+checksum_source = "mise-versions"
+url = "https://github.com/jdx/usage/releases/download/v6.12.1/usage-universal-apple-darwin.tar.gz"
+url_api = "https://api.github.com/repos/jdx/usage/releases/assets/615209437"
+
+[tools."aqua:jdx/usage"."platforms.macos-x64"]
+checksum = "sha256:1f01fb6abe27e5e510778568ae8604720d42986bbeee9ac8cda52c659b84914f"
+checksum_source = "mise-versions"
+url = "https://github.com/jdx/usage/releases/download/v6.12.1/usage-universal-apple-darwin.tar.gz"
+url_api = "https://api.github.com/repos/jdx/usage/releases/assets/615209437"
+
+[tools."aqua:jdx/usage"."platforms.macos-x64-baseline"]
+checksum = "sha256:1f01fb6abe27e5e510778568ae8604720d42986bbeee9ac8cda52c659b84914f"
+checksum_source = "mise-versions"
+url = "https://github.com/jdx/usage/releases/download/v6.12.1/usage-universal-apple-darwin.tar.gz"
+url_api = "https://api.github.com/repos/jdx/usage/releases/assets/615209437"
+
+[tools."aqua:jdx/usage"."platforms.windows-x64"]
+checksum = "sha256:b5f1e3faa5dea4fff179bdef2e9ac737d2d416496fb9332e0d686e9a4a7b6d2c"
+checksum_source = "mise-versions"
+url = "https://github.com/jdx/usage/releases/download/v6.12.1/usage-x86_64-pc-windows-msvc.zip"
+url_api = "https://api.github.com/repos/jdx/usage/releases/assets/615151076"
+
+[tools."aqua:jdx/usage"."platforms.windows-x64-baseline"]
+checksum = "sha256:b5f1e3faa5dea4fff179bdef2e9ac737d2d416496fb9332e0d686e9a4a7b6d2c"
+checksum_source = "mise-versions"
+url = "https://github.com/jdx/usage/releases/download/v6.12.1/usage-x86_64-pc-windows-msvc.zip"
+url_api = "https://api.github.com/repos/jdx/usage/releases/assets/615151076"
+
 [[tools.bat]]
 version = "0.27.0"
 backend = "aqua:sharkdp/bat"
@@ -715,6 +786,68 @@ checksum = "sha256:e3fb809d48094bea7f9f4df03b2fea33ae6e28a6cd32fdad9970cd79e1103
 url = "https://github.com/junegunn/fzf/releases/download/v0.75.0/fzf-0.75.0-windows_amd64.zip"
 url_api = "https://api.github.com/repos/junegunn/fzf/releases/assets/720590885"
 
+[[tools.gentle-ai]]
+version = "5.1.0"
+backend = "aqua:Gentleman-Programming/gentle-ai"
+specifiers = ["5.1.0"]
+unsupported_platforms = [
+    "windows-x64",
+    "windows-x64-baseline",
+]
+
+[tools.gentle-ai."platforms.linux-arm64"]
+checksum = "sha256:596fc5bb0846c75fd94eb8e9a10cab5a297dfb3f46ee1c643ed455e09143e122"
+checksum_source = "mise-versions"
+url = "https://github.com/Gentleman-Programming/gentle-ai/releases/download/v5.1.0/gentle-ai_5.1.0_linux_arm64.tar.gz"
+url_api = "https://api.github.com/repos/Gentleman-Programming/gentle-ai/releases/assets/799686374"
+
+[tools.gentle-ai."platforms.linux-arm64-musl"]
+checksum = "sha256:596fc5bb0846c75fd94eb8e9a10cab5a297dfb3f46ee1c643ed455e09143e122"
+checksum_source = "mise-versions"
+url = "https://github.com/Gentleman-Programming/gentle-ai/releases/download/v5.1.0/gentle-ai_5.1.0_linux_arm64.tar.gz"
+url_api = "https://api.github.com/repos/Gentleman-Programming/gentle-ai/releases/assets/799686374"
+
+[tools.gentle-ai."platforms.linux-x64"]
+checksum = "sha256:a34b845ac4df7f3a120b53d7f3f8a783af3108036232c93ef80708cdd4be73f5"
+url = "https://github.com/Gentleman-Programming/gentle-ai/releases/download/v5.1.0/gentle-ai_5.1.0_linux_amd64.tar.gz"
+url_api = "https://api.github.com/repos/Gentleman-Programming/gentle-ai/releases/assets/799686441"
+
+[tools.gentle-ai."platforms.linux-x64-baseline"]
+checksum = "sha256:a34b845ac4df7f3a120b53d7f3f8a783af3108036232c93ef80708cdd4be73f5"
+checksum_source = "mise-versions"
+url = "https://github.com/Gentleman-Programming/gentle-ai/releases/download/v5.1.0/gentle-ai_5.1.0_linux_amd64.tar.gz"
+url_api = "https://api.github.com/repos/Gentleman-Programming/gentle-ai/releases/assets/799686441"
+
+[tools.gentle-ai."platforms.linux-x64-musl"]
+checksum = "sha256:a34b845ac4df7f3a120b53d7f3f8a783af3108036232c93ef80708cdd4be73f5"
+checksum_source = "mise-versions"
+url = "https://github.com/Gentleman-Programming/gentle-ai/releases/download/v5.1.0/gentle-ai_5.1.0_linux_amd64.tar.gz"
+url_api = "https://api.github.com/repos/Gentleman-Programming/gentle-ai/releases/assets/799686441"
+
+[tools.gentle-ai."platforms.linux-x64-musl-baseline"]
+checksum = "sha256:a34b845ac4df7f3a120b53d7f3f8a783af3108036232c93ef80708cdd4be73f5"
+checksum_source = "mise-versions"
+url = "https://github.com/Gentleman-Programming/gentle-ai/releases/download/v5.1.0/gentle-ai_5.1.0_linux_amd64.tar.gz"
+url_api = "https://api.github.com/repos/Gentleman-Programming/gentle-ai/releases/assets/799686441"
+
+[tools.gentle-ai."platforms.macos-arm64"]
+checksum = "sha256:f9435841b47dd265904377c64832d5a26646b93a0f703e438a43aa14a8f2b6a1"
+checksum_source = "mise-versions"
+url = "https://github.com/Gentleman-Programming/gentle-ai/releases/download/v5.1.0/gentle-ai_5.1.0_darwin_arm64.tar.gz"
+url_api = "https://api.github.com/repos/Gentleman-Programming/gentle-ai/releases/assets/799686373"
+
+[tools.gentle-ai."platforms.macos-x64"]
+checksum = "sha256:7c673126a79b98475c96358da5a77664dc6d690bfc5766420d45ffe1c5ad5486"
+checksum_source = "mise-versions"
+url = "https://github.com/Gentleman-Programming/gentle-ai/releases/download/v5.1.0/gentle-ai_5.1.0_darwin_amd64.tar.gz"
+url_api = "https://api.github.com/repos/Gentleman-Programming/gentle-ai/releases/assets/799686446"
+
+[tools.gentle-ai."platforms.macos-x64-baseline"]
+checksum = "sha256:7c673126a79b98475c96358da5a77664dc6d690bfc5766420d45ffe1c5ad5486"
+checksum_source = "mise-versions"
+url = "https://github.com/Gentleman-Programming/gentle-ai/releases/download/v5.1.0/gentle-ai_5.1.0_darwin_amd64.tar.gz"
+url_api = "https://api.github.com/repos/Gentleman-Programming/gentle-ai/releases/assets/799686446"
+
 [[tools.git-lfs]]
 version = "3.8.1"
 backend = "aqua:git-lfs/git-lfs"
@@ -846,6 +979,76 @@ url = "https://github.com/cli/cli/releases/download/v2.106.0/gh_2.106.0_windows_
 url_api = "https://api.github.com/repos/cli/cli/releases/assets/793445150"
 provenance = "github-attestations"
 
+[[tools."github:KevenGoncalves/lig"]]
+version = "1.4.8"
+backend = "github:KevenGoncalves/lig"
+specifiers = ["1.4.8"]
+
+[tools."github:KevenGoncalves/lig"."platforms.linux-arm64"]
+checksum = "sha256:b48a4ddcc19033d8c031f85a93da792c656729626d61012994ec69c458d7668d"
+checksum_source = "mise-versions"
+url = "https://github.com/KevenGoncalves/lig/releases/download/v1.4.8/lig-1.4.8-aarch64-unknown-linux-gnu.tar.gz"
+url_api = "https://api.github.com/repos/KevenGoncalves/lig/releases/assets/832218627"
+
+[tools."github:KevenGoncalves/lig"."platforms.linux-arm64-musl"]
+checksum = "sha256:1351de67c8666b92c0d97dabab2d99974c126bf8799524f74089b8a230956f76"
+checksum_source = "mise-versions"
+url = "https://github.com/KevenGoncalves/lig/releases/download/v1.4.8/lig-1.4.8-aarch64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/KevenGoncalves/lig/releases/assets/832218639"
+
+[tools."github:KevenGoncalves/lig"."platforms.linux-x64"]
+checksum = "sha256:3be75ac50bfeb9cae42aa0a44699b49a5a6ff8e7333cf0609c9fb070be8193b9"
+url = "https://github.com/KevenGoncalves/lig/releases/download/v1.4.8/lig-1.4.8-x86_64-unknown-linux-gnu.tar.gz"
+url_api = "https://api.github.com/repos/KevenGoncalves/lig/releases/assets/832218707"
+
+[tools."github:KevenGoncalves/lig"."platforms.linux-x64-baseline"]
+checksum = "sha256:3be75ac50bfeb9cae42aa0a44699b49a5a6ff8e7333cf0609c9fb070be8193b9"
+checksum_source = "mise-versions"
+url = "https://github.com/KevenGoncalves/lig/releases/download/v1.4.8/lig-1.4.8-x86_64-unknown-linux-gnu.tar.gz"
+url_api = "https://api.github.com/repos/KevenGoncalves/lig/releases/assets/832218707"
+
+[tools."github:KevenGoncalves/lig"."platforms.linux-x64-musl"]
+checksum = "sha256:ee435df54890cb8e364e7c3e8d8b49285ae47d8a753c22735274e7ad3e63f383"
+checksum_source = "mise-versions"
+url = "https://github.com/KevenGoncalves/lig/releases/download/v1.4.8/lig-1.4.8-x86_64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/KevenGoncalves/lig/releases/assets/832218733"
+
+[tools."github:KevenGoncalves/lig"."platforms.linux-x64-musl-baseline"]
+checksum = "sha256:ee435df54890cb8e364e7c3e8d8b49285ae47d8a753c22735274e7ad3e63f383"
+checksum_source = "mise-versions"
+url = "https://github.com/KevenGoncalves/lig/releases/download/v1.4.8/lig-1.4.8-x86_64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/KevenGoncalves/lig/releases/assets/832218733"
+
+[tools."github:KevenGoncalves/lig"."platforms.macos-arm64"]
+checksum = "sha256:1e5ddc6467e94e3d5b5e45b9b9e0c92085583a9d59fd59ac07fb4ed13341fdcd"
+checksum_source = "mise-versions"
+url = "https://github.com/KevenGoncalves/lig/releases/download/v1.4.8/lig-1.4.8-aarch64-apple-darwin.tar.gz"
+url_api = "https://api.github.com/repos/KevenGoncalves/lig/releases/assets/832218586"
+
+[tools."github:KevenGoncalves/lig"."platforms.macos-x64"]
+checksum = "sha256:304431784e3b86abc2eb292c7c59aef53ece730ce8a85b8f8d0d682205676d91"
+checksum_source = "mise-versions"
+url = "https://github.com/KevenGoncalves/lig/releases/download/v1.4.8/lig-1.4.8-x86_64-apple-darwin.tar.gz"
+url_api = "https://api.github.com/repos/KevenGoncalves/lig/releases/assets/832218651"
+
+[tools."github:KevenGoncalves/lig"."platforms.macos-x64-baseline"]
+checksum = "sha256:304431784e3b86abc2eb292c7c59aef53ece730ce8a85b8f8d0d682205676d91"
+checksum_source = "mise-versions"
+url = "https://github.com/KevenGoncalves/lig/releases/download/v1.4.8/lig-1.4.8-x86_64-apple-darwin.tar.gz"
+url_api = "https://api.github.com/repos/KevenGoncalves/lig/releases/assets/832218651"
+
+[tools."github:KevenGoncalves/lig"."platforms.windows-x64"]
+checksum = "sha256:58c80c34560084fac4b6f3f413c4e62e294f228bd8d6937bd19fd1219d8fa699"
+checksum_source = "mise-versions"
+url = "https://github.com/KevenGoncalves/lig/releases/download/v1.4.8/lig-1.4.8-x86_64-pc-windows-msvc.zip"
+url_api = "https://api.github.com/repos/KevenGoncalves/lig/releases/assets/832218670"
+
+[tools."github:KevenGoncalves/lig"."platforms.windows-x64-baseline"]
+checksum = "sha256:58c80c34560084fac4b6f3f413c4e62e294f228bd8d6937bd19fd1219d8fa699"
+checksum_source = "mise-versions"
+url = "https://github.com/KevenGoncalves/lig/releases/download/v1.4.8/lig-1.4.8-x86_64-pc-windows-msvc.zip"
+url_api = "https://api.github.com/repos/KevenGoncalves/lig/releases/assets/832218670"
+
 [[tools.glab]]
 version = "1.133.0"
 backend = "gitlab:gitlab-org/cli"
@@ -954,6 +1157,11 @@ url = "https://dl.google.com/go/go1.27.4.windows-amd64.zip"
 [tools.go."platforms.windows-x64-baseline"]
 checksum = "sha256:178ab98950ac69ab25069307dc6ade79f3816e414cce95b4da166a115cde1e7e"
 url = "https://dl.google.com/go/go1.27.4.windows-amd64.zip"
+
+[[tools."go:github.com/Bahaaio/pomo"]]
+version = "1.2.1"
+backend = "go:github.com/Bahaaio/pomo"
+specifiers = ["1.2.1"]
 
 [[tools.golangci-lint]]
 version = "2.15.0"
@@ -2921,66 +3129,6 @@ checksum = "sha256:230779ee4a729e3044d4a8ed57490b776ea1bac0671d12afbd6f5b4d1878f
 url = "https://github.com/tree-sitter/tree-sitter/releases/download/v0.27.2/tree-sitter-windows-x64.gz"
 url_api = "https://api.github.com/repos/tree-sitter/tree-sitter/releases/assets/720450892"
 provenance = "github-attestations"
-
-[[tools.usage]]
-version = "6.12.1"
-backend = "aqua:jdx/usage"
-specifiers = ["6.12.1"]
-
-[tools.usage."platforms.linux-arm64"]
-checksum = "sha256:455668f6f7055c5c40b9046089910344adb499d7a3621aa25d332cde6a749b8f"
-url = "https://github.com/jdx/usage/releases/download/v6.12.1/usage-aarch64-unknown-linux-gnu.tar.gz"
-url_api = "https://api.github.com/repos/jdx/usage/releases/assets/615145910"
-
-[tools.usage."platforms.linux-arm64-musl"]
-checksum = "sha256:da046ed28c02a18f48c46f00d3ae7b4448a8398eed664c92ae93f38d812c446f"
-url = "https://github.com/jdx/usage/releases/download/v6.12.1/usage-aarch64-unknown-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/jdx/usage/releases/assets/615145859"
-
-[tools.usage."platforms.linux-x64"]
-checksum = "sha256:db25b616258fce61af2e07f1aa1c7ed33c7303a8a38abade121920b1dca86488"
-url = "https://github.com/jdx/usage/releases/download/v6.12.1/usage-x86_64-unknown-linux-gnu.tar.gz"
-url_api = "https://api.github.com/repos/jdx/usage/releases/assets/615145657"
-
-[tools.usage."platforms.linux-x64-baseline"]
-checksum = "sha256:db25b616258fce61af2e07f1aa1c7ed33c7303a8a38abade121920b1dca86488"
-url = "https://github.com/jdx/usage/releases/download/v6.12.1/usage-x86_64-unknown-linux-gnu.tar.gz"
-url_api = "https://api.github.com/repos/jdx/usage/releases/assets/615145657"
-
-[tools.usage."platforms.linux-x64-musl"]
-checksum = "sha256:10be12209c9ed33781cb93ab17685a8966fa7ab049bf5c7d34b7d231de5aec33"
-url = "https://github.com/jdx/usage/releases/download/v6.12.1/usage-x86_64-unknown-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/jdx/usage/releases/assets/615145318"
-
-[tools.usage."platforms.linux-x64-musl-baseline"]
-checksum = "sha256:10be12209c9ed33781cb93ab17685a8966fa7ab049bf5c7d34b7d231de5aec33"
-url = "https://github.com/jdx/usage/releases/download/v6.12.1/usage-x86_64-unknown-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/jdx/usage/releases/assets/615145318"
-
-[tools.usage."platforms.macos-arm64"]
-checksum = "sha256:1f01fb6abe27e5e510778568ae8604720d42986bbeee9ac8cda52c659b84914f"
-url = "https://github.com/jdx/usage/releases/download/v6.12.1/usage-universal-apple-darwin.tar.gz"
-url_api = "https://api.github.com/repos/jdx/usage/releases/assets/615209437"
-
-[tools.usage."platforms.macos-x64"]
-checksum = "sha256:1f01fb6abe27e5e510778568ae8604720d42986bbeee9ac8cda52c659b84914f"
-url = "https://github.com/jdx/usage/releases/download/v6.12.1/usage-universal-apple-darwin.tar.gz"
-url_api = "https://api.github.com/repos/jdx/usage/releases/assets/615209437"
-
-[tools.usage."platforms.macos-x64-baseline"]
-checksum = "sha256:1f01fb6abe27e5e510778568ae8604720d42986bbeee9ac8cda52c659b84914f"
-url = "https://github.com/jdx/usage/releases/download/v6.12.1/usage-universal-apple-darwin.tar.gz"
-url_api = "https://api.github.com/repos/jdx/usage/releases/assets/615209437"
-
-[tools.usage."platforms.windows-x64"]
-checksum = "sha256:b5f1e3faa5dea4fff179bdef2e9ac737d2d416496fb9332e0d686e9a4a7b6d2c"
-url = "https://github.com/jdx/usage/releases/download/v6.12.1/usage-x86_64-pc-windows-msvc.zip"
-url_api = "https://api.github.com/repos/jdx/usage/releases/assets/615151076"
-
-[tools.usage."platforms.windows-x64-baseline"]
-checksum = "sha256:b5f1e3faa5dea4fff179bdef2e9ac737d2d416496fb9332e0d686e9a4a7b6d2c"
-url = "https://github.com/jdx/usage/releases/download/v6.12.1/usage-x86_64-pc-windows-msvc.zip"
-url_api = "https://api.github.com/repos/jdx/usage/releases/assets/615151076"
 
 [[tools.uv]]
 version = "0.13.10"
