@@ -22,6 +22,8 @@ export SAVEHIST=10000                   # Maximum events in history file
 export VIMCONFIG="$XDG_CONFIG_HOME/nvim"
 export BUILDKIT_COLORS="run=light-blue:error=light-red:cancel=light-magenta:warning=light-yellow"
 export DOTNET_CLI_TELEMETRY_OPTOUT=1
+# Binaries gentle-ai installs for its agents (e.g. opencode), when present.
+[ -d "$HOME/.gentle-ai/bin" ] && export PATH="$HOME/.gentle-ai/bin:$PATH"
 
 export ZSH_HIGHLIGHT_MAXLENGTH=300
 
