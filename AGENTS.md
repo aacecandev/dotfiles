@@ -95,7 +95,7 @@ Each kind of change belongs in one place:
   a `[dotfiles]` entry in `mise.toml`. Do not drop new files at the repository
   root.
 - **Shell functions** go in `.config/zsh/functions.zsh` (fzf helpers in
-  `functions_fzf.zsh`, GPU passthrough in `functions_gpu.zsh`), not inline in `.zshrc`. A new `.config/zsh/*.zsh`
+  `functions_fzf.zsh`, GPU passthrough in `functions_gpu.zsh`) and aliases in `aliases.zsh`, not inline in `.zshrc`. A new `.config/zsh/*.zsh`
   file needs its own `[dotfiles]` symlink entry in `mise.toml`.
 - **Post-install steps** (downloads, plugin installs) go in
   `[bootstrap.hooks.*]` in `mise.toml`, not in `install.sh`.

@@ -57,6 +57,7 @@ DEFAULT_SOURCES=(
     "${ZDOTDIR}/functions_fzf.zsh"
     "${ZDOTDIR}/functions_gpu.zsh"
     "${ZDOTDIR}/keybindings.zsh"
+    "${ZDOTDIR}/aliases.zsh"
     "${HOME}/.aliases_custom"
     "${HOME}/.aliases_work"
     "${HOME}/.functions"
