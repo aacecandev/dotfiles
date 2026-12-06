@@ -60,3 +60,6 @@ yarn = "4.19.0"
 zig = "0.17.1"
 zoxide = "0.10.0"
 "go:github.com/Bahaaio/pomo" = "1.2.1"
+# lig: terminal autocomplete (not in the mise registry; GitHub release binaries).
+# https://github.com/KevenGoncalves/lig
+"github:KevenGoncalves/lig" = "1.4.8"
