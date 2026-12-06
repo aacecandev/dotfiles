@@ -94,6 +94,7 @@ done
 # Git config is rendered from a template (a regular file, not a symlink) and
 # carries no private values unless the untracked mise.local.toml sets them.
 gitcfg="$HOME/.config/git/config"
+atuincfg="$HOME/.config/atuin/config.toml"
 # Read config the way git itself does (system + both global files). Do not
 # use `git config --global`: it reads only ~/.gitconfig once that file exists.
 # $HOME is not a repository, so no local config interferes.
@@ -135,6 +136,7 @@ git_name = "Probe O'Brien; #1 \"Q\" \\"
 git_email = "probe@example.invalid"
 git_signingkey = "~/.ssh/probe.pub"
 git_credential_url = "https://git.example.invalid"
+atuin_sync_address = "https://atuin.example.invalid"
 EOF
     mise trust -y mise.local.toml >/dev/null 2>&1
     apply_out="$(mise dot apply "$gitcfg" 2>&1)"
@@ -151,9 +153,13 @@ EOF
     check 'git signs commits when git_signingkey is set' test "$(gitget commit.gpgsign)" = true
     check 'git renders git_credential_url' \
         test "$(gitget credential.https://git.example.invalid.helper)" = store
+    check 'atuin renders atuin_sync_address' sh -c \
+        "mise dot apply '$atuincfg' && grep -qx 'sync_address = \"https://atuin.example.invalid\"' '$atuincfg'"
     rm -f mise.local.toml
     trap - EXIT
     check 'git config re-renders without private vars' mise dot apply "$gitcfg"
+    check 'atuin config drops sync_address once the var is gone' sh -c \
+        "mise dot apply '$atuincfg' && ! grep -q '^sync_address' '$atuincfg'"
     check 'git config drops private values once vars are gone' \
         sh -c "! git config --file '$gitcfg' --get user.email && ! git config --file '$gitcfg' --get user.name"
 fi

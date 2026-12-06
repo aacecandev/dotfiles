@@ -99,12 +99,13 @@ applies every template. Step 3 is just faster.
 
 ## Variables
 
-| Variable | Needed | Renders into `~/.config/git/config` | Example |
+| Variable | Needed | Renders into | Example |
 | --- | --- | --- | --- |
 | `git_name` | To commit | `user.name` | `"Your Name"` |
 | `git_email` | To commit | `user.email` | `"you@example.com"` |
 | `git_signingkey` | Optional | `user.signingkey`, and turns on `commit.gpgsign` | `"~/.ssh/id_ed25519.pub"` |
 | `git_credential_url` | Optional | `[credential "<url>"]` with `helper = store` | `"https://git.example.com"` |
+| `atuin_sync_address` | Optional | `sync_address` in `~/.config/atuin/config.toml` | `"https://atuin.example.com"` |
 
 - **Signing key:** the config sets `gpg.format = ssh`. Use the public key
   path (`~/.ssh/id_ed25519.pub`) or a `key::ssh-ed25519 AAAA...` literal
@@ -130,12 +131,14 @@ it. See [github-token.md](github-token.md).
 | `git_name` or `git_email` | Bootstrap and `mise dot apply` print `NOTE: git user.name/user.email are not set, ...` pointing here. `git commit` fails with `fatal: no email was given and auto-detection is disabled`. The config sets `user.useConfigOnly = true`, so git never guesses an identity from your hostname. |
 | `git_signingkey` | Commits are created but not signed. |
 | `git_credential_url` | No credential helper; git uses its default prompt. |
+| `atuin_sync_address` | atuin syncs with its default server (`https://api.atuin.sh`) if you log in. |
 
 ## How it works
 
 | File | Tracked | Role |
 | --- | --- | --- |
 | `.config/git/config.tera` | Yes | Template with shared settings and `{{ vars.* }}` placeholders |
+| `.config/atuin/config.toml.tera` | Yes | atuin config template; only `sync_address` is private |
 | `mise.toml` `[vars]` | Yes | Public, empty defaults for every variable |
 | `mise.local.toml.example` | Yes | Commented template to copy into `mise.local.toml` |
 | `mise.local.toml` `[vars]` | No (git-ignored) | Your real values; they override the defaults |

@@ -43,6 +43,8 @@
 # that every apply overwrites: edit the .tera source, not the target.
 # See https://mise.jdx.dev/dotfiles/managed.html
 "~/.config/git/config" = { source = ".config/git/config.tera", mode = "template" }
+# atuin config: a template because the sync server address is private.
+"~/.config/atuin/config.toml" = { source = ".config/atuin/config.toml.tera", mode = "template" }
 # Global gitignore at git's default path ($XDG_CONFIG_HOME/git/ignore), so
 # core.excludesFile stays unset. Symlink the file, not ~/.config/git, so the
 # rendered config above stays out of the repo.
@@ -63,6 +65,7 @@ git_name = ""           # user.name
 git_email = ""          # user.email
 git_signingkey = ""     # user.signingkey: SSH public key path or "key::ssh-..." literal; also turns on commit.gpgsign
 git_credential_url = "" # host URL whose credentials use `helper = store`
+atuin_sync_address = "" # atuin sync server URL (~/.config/atuin/config.toml)
 
 # System packages installed via apt during `mise bootstrap`. This is the single
 # source of truth for OS dependencies — the Dockerfile only installs the bare
