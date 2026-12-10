@@ -20,6 +20,9 @@ export SAVEHIST=10000                   # Maximum events in history file
 
 # other software
 export VIMCONFIG="$XDG_CONFIG_HOME/nvim"
+# atuin otherwise prefers ~/.atuin/config.toml when that file exists; pin the
+# mise-rendered config (mise.toml [dotfiles]).
+export ATUIN_CONFIG_DIR="$XDG_CONFIG_HOME/atuin"
 export BUILDKIT_COLORS="run=light-blue:error=light-red:cancel=light-magenta:warning=light-yellow"
 export DOTNET_CLI_TELEMETRY_OPTOUT=1
 # Binaries gentle-ai installs for its agents (e.g. opencode), when present.

@@ -3,6 +3,9 @@
 # including ~/.local/bin (where mise.run installs mise) on PATH, so the startup
 # files can call `mise` by name.
 "~/.zshenv" = { source = ".config/zsh/.zshenv", mode = "symlink" }
+# Also inside ZDOTDIR: a zsh that inherits ZDOTDIR (new tmux panes,
+# `exec zsh`) reads $ZDOTDIR/.zshenv and skips ~/.zshenv.
+"~/.config/zsh/.zshenv" = { source = ".config/zsh/.zshenv", mode = "symlink" }
 
 # ~/.zshenv sets ZDOTDIR=~/.config/zsh, so zsh reads its other startup files
 # from there; every zsh file below is deployed into that directory.
