@@ -309,3 +309,51 @@ function y() {
 	[ "$cwd" != "$PWD" ] && [ -d "$cwd" ] && builtin cd -- "$cwd" || builtin true
 	command rm -f -- "$tmp"
 }
+
+# git-clone <url>: clone into ~/Work/<host>/<path> (HTTPS, ssh://, or scp-style git@host:path)
+git-clone() {
+  if [[ $# -lt 1 ]]; then
+    echo "Usage: git-clone <https-or-ssh-url> [git clone args...]" >&2
+    return 1
+  fi
+
+  local url="$1"; shift
+  local rest host rpath
+
+  case "$url" in
+    http://*|https://*|ssh://*|git://*)
+      rest="${url#*://}"        # drop scheme
+      rest="${rest#*@}"         # drop user@ (git@, user:token@)
+      host="${rest%%/*}"
+      host="${host%%:*}"        # drop :port
+      rpath="${rest#*/}"
+      ;;
+    *@*:*|*:*)
+      rest="${url#*@}"          # git@host:path -> host:path
+      host="${rest%%:*}"
+      rpath="${rest#*:}"
+      ;;
+    *)
+      echo "git-clone: unrecognized URL: $url" >&2
+      return 1
+      ;;
+  esac
+
+  rpath="${rpath%/}"
+  rpath="${rpath%.git}"
+
+  if [[ -z "$host" || -z "$rpath" || "$rpath" == "$rest" ]]; then
+    echo "git-clone: could not parse host/path from: $url" >&2
+    return 1
+  fi
+
+  local dest="$HOME/Work/$host/$rpath"
+  if [[ -d "$dest/.git" ]]; then
+    echo "Already cloned: $dest"
+    cd "$dest" || return
+    return 0
+  fi
+
+  mkdir -p "${dest%/*}" || return
+  git clone "$@" "$url" "$dest" && cd "$dest"
+}
