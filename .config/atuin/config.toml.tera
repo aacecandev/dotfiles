@@ -376,3 +376,6 @@ model = "Qwen3-14B-AWQ"
 
 [dotfiles]
 enabled = true
+
+[threads]
+enabled = true
