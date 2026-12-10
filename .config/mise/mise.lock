@@ -1297,6 +1297,77 @@ url = "https://github.com/golangci/golangci-lint/releases/download/v2.15.0/golan
 url_api = "https://api.github.com/repos/golangci/golangci-lint/releases/assets/647132900"
 provenance = "github-attestations"
 
+[[tools.gopass]]
+version = "1.17.7"
+backend = "aqua:gopasspw/gopass"
+specifiers = ["1.17.7"]
+
+[tools.gopass."platforms.linux-arm64"]
+checksum = "sha256:a25810ff8aed9039314da0dd87ca82c9a19761d2eed6b38ff6c3660afe85f282"
+url = "https://github.com/gopasspw/gopass/releases/download/v1.17.7/gopass-1.17.7-linux-arm64.tar.gz"
+url_api = "https://api.github.com/repos/gopasspw/gopass/releases/assets/846938080"
+provenance = "cosign"
+
+[tools.gopass."platforms.linux-arm64-musl"]
+checksum = "sha256:a25810ff8aed9039314da0dd87ca82c9a19761d2eed6b38ff6c3660afe85f282"
+url = "https://github.com/gopasspw/gopass/releases/download/v1.17.7/gopass-1.17.7-linux-arm64.tar.gz"
+url_api = "https://api.github.com/repos/gopasspw/gopass/releases/assets/846938080"
+provenance = "cosign"
+
+[tools.gopass."platforms.linux-x64"]
+checksum = "sha256:30eb0c9d265dadd6594d81ff442e7387909cacfdf86a75c051107fcdf0be3714"
+url = "https://github.com/gopasspw/gopass/releases/download/v1.17.7/gopass-1.17.7-linux-amd64.tar.gz"
+url_api = "https://api.github.com/repos/gopasspw/gopass/releases/assets/846938105"
+provenance = "cosign"
+
+[tools.gopass."platforms.linux-x64-baseline"]
+checksum = "sha256:30eb0c9d265dadd6594d81ff442e7387909cacfdf86a75c051107fcdf0be3714"
+url = "https://github.com/gopasspw/gopass/releases/download/v1.17.7/gopass-1.17.7-linux-amd64.tar.gz"
+url_api = "https://api.github.com/repos/gopasspw/gopass/releases/assets/846938105"
+provenance = "cosign"
+
+[tools.gopass."platforms.linux-x64-musl"]
+checksum = "sha256:30eb0c9d265dadd6594d81ff442e7387909cacfdf86a75c051107fcdf0be3714"
+url = "https://github.com/gopasspw/gopass/releases/download/v1.17.7/gopass-1.17.7-linux-amd64.tar.gz"
+url_api = "https://api.github.com/repos/gopasspw/gopass/releases/assets/846938105"
+provenance = "cosign"
+
+[tools.gopass."platforms.linux-x64-musl-baseline"]
+checksum = "sha256:30eb0c9d265dadd6594d81ff442e7387909cacfdf86a75c051107fcdf0be3714"
+url = "https://github.com/gopasspw/gopass/releases/download/v1.17.7/gopass-1.17.7-linux-amd64.tar.gz"
+url_api = "https://api.github.com/repos/gopasspw/gopass/releases/assets/846938105"
+provenance = "cosign"
+
+[tools.gopass."platforms.macos-arm64"]
+checksum = "sha256:c9d41988bf7064aee153e5e17b11f1fd957be0af23c1af46e0d23bd0096a674e"
+url = "https://github.com/gopasspw/gopass/releases/download/v1.17.7/gopass-1.17.7-darwin-arm64.tar.gz"
+url_api = "https://api.github.com/repos/gopasspw/gopass/releases/assets/846938161"
+provenance = "cosign"
+
+[tools.gopass."platforms.macos-x64"]
+checksum = "sha256:3e4772c0171d836df20b8171171af50342bb5469b1e29b6bb30330764c6ea144"
+url = "https://github.com/gopasspw/gopass/releases/download/v1.17.7/gopass-1.17.7-darwin-amd64.tar.gz"
+url_api = "https://api.github.com/repos/gopasspw/gopass/releases/assets/846938104"
+provenance = "cosign"
+
+[tools.gopass."platforms.macos-x64-baseline"]
+checksum = "sha256:3e4772c0171d836df20b8171171af50342bb5469b1e29b6bb30330764c6ea144"
+url = "https://github.com/gopasspw/gopass/releases/download/v1.17.7/gopass-1.17.7-darwin-amd64.tar.gz"
+url_api = "https://api.github.com/repos/gopasspw/gopass/releases/assets/846938104"
+provenance = "cosign"
+
+[tools.gopass."platforms.windows-x64"]
+checksum = "sha256:09f1292eeb6e3057b927aaeced24a33146bb9ea8627a489f461b167d1513ab7a"
+url = "https://github.com/gopasspw/gopass/releases/download/v1.17.7/gopass-1.17.7-windows-amd64.zip"
+url_api = "https://api.github.com/repos/gopasspw/gopass/releases/assets/846938201"
+provenance = "cosign"
+
+[tools.gopass."platforms.windows-x64-baseline"]
+checksum = "sha256:09f1292eeb6e3057b927aaeced24a33146bb9ea8627a489f461b167d1513ab7a"
+url = "https://github.com/gopasspw/gopass/releases/download/v1.17.7/gopass-1.17.7-windows-amd64.zip"
+url_api = "https://api.github.com/repos/gopasspw/gopass/releases/assets/846938201"
+provenance = "cosign"
+
 [[tools.hadolint]]
 version = "2.15.1"
 backend = "aqua:hadolint/hadolint"

@@ -323,3 +323,35 @@ fifa() {
 function fman() {
     man -k . | fzf -q "$1" --prompt='man> '  --preview $'echo {} | tr -d \'()\' | awk \'{printf "%s ", $2} {print $1}\' | xargs -r man' | tr -d '()' | awk '{printf "%s ", $2} {print $1}' | xargs -r man
 }
+
+# p [query]: pick a gopass entry, then one of its fields, and copy that value
+# to the clipboard (like pass-tessen). gopass clears the clipboard after its
+# clip timeout. Secret values are never printed: there is no preview, and the
+# entry is only read into a local variable to list its field names.
+#   password  the first line of the entry
+#   <key>     each `key: value` line of the body
+#   otp       the current TOTP code, when the entry holds an otpauth:// URL
+function p() {
+  (( $+commands[gopass] && $+commands[fzf] )) || { print -u2 "p: needs gopass and fzf"; return 1; }
+  local entry raw field line key
+  local -a fields
+  entry="$(gopass ls --flat | fzf --query="${1:-}" --prompt='pass> ' --no-multi)" || return
+  [[ -n $entry ]] || return
+  raw="$(gopass show --noparsing "$entry" 2>/dev/null)" || { print -u2 "p: cannot read $entry"; return 1; }
+  fields=(password)
+  # Field names only: the key of each `key: value` line after the first line.
+  for line in ${${(f)raw}[2,-1]}; do
+    [[ $line == *:\ * ]] || continue
+    key=${line%%:*}
+    [[ $key == otpauth || $key == *[[:space:]]* || -z $key ]] && continue
+    (( ${fields[(Ie)$key]} )) || fields+=("$key")
+  done
+  [[ $raw == *otpauth://* ]] && fields+=(otp)
+  unset raw
+  field="$(print -rl -- $fields | fzf --prompt="$entry> " --no-multi)" || return
+  case $field in
+    password) gopass show --clip "$entry" ;;
+    otp) gopass otp --clip "$entry" ;;
+    *) gopass show --clip "$entry" "$field" ;;
+  esac
+}
