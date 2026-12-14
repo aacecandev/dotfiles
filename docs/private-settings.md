@@ -34,7 +34,7 @@ symlink points into the checkout, so moving it later breaks them.
 | `~/.config/git/ignore` | Global gitignore (symlink into the checkout) | mise |
 | `~/.gitconfig` | Machine-local git config; `git config --global` writes here | mise creates it with one comment line; you and your tools add to it |
 | `~/.ssh/id_ed25519` and `.pub` | Optional signing key | You (`ssh-keygen`) |
-| `~/.config/mise/age.txt` | Optional age identity that decrypts `GITHUB_TOKEN` | You, only for the tests |
+| `~/.config/sops/age/keys.txt` | Optional age identity that decrypts `GITHUB_TOKEN` | You, only for the tests |
 
 ## New machine: step by step
 
@@ -121,8 +121,9 @@ applies every template. Step 3 is just faster.
 - **Unset values** render nothing. They are declared with empty defaults
   under `[vars]` in `mise.toml`, and `mise.local.toml` overrides them.
 
-`GITHUB_TOKEN` also lives in `mise.local.toml`, but only the test suite needs
-it. See [github-token.md](github-token.md).
+`GITHUB_TOKEN` is not a `[vars]` entry and does not go in
+`mise.local.toml`: it lives, age-encrypted, in the global
+`~/.config/mise/config.local.toml`. See [github-token.md](github-token.md).
 
 ## What happens without them
 
@@ -158,7 +159,7 @@ itself reads them.
 The repository never stores your `mise.local.toml`; it is yours. It is a few
 lines long, so the simplest backup is a note in your password manager with
 its contents. If you use the encrypted `GITHUB_TOKEN`, also keep
-`~/.config/mise/age.txt` there, because nothing else can decrypt it. On a new
+`~/.config/sops/age/keys.txt` there, because nothing else can decrypt it. On a new
 machine, paste the note or rebuild the file from `mise.local.toml.example`.
 
 Never commit it. `.gitignore` already excludes it, and `git status` must not

@@ -140,7 +140,7 @@ docker run -it --rm dotfiles   # already bootstrapped; opens zsh; exit removes i
 | Path | Purpose |
 | --- | --- |
 | `mise.toml` | Bootstrap config: packages, dotfiles, private-value defaults, hooks |
-| `.config/mise/config.toml` | Pinned tool versions |
+| `.config/mise/` | Deployed as `~/.config/mise`: `config.toml` (pinned tools), gitignored `config.local.toml` (encrypted `GITHUB_TOKEN`) |
 | `.config/zsh/.zshenv` | Environment for every zsh: `PATH`, XDG dirs, `ZDOTDIR` (deployed to `~/.zshenv`) |
 | `.config/zsh/.zprofile` | Login shells: mise shims (deployed to `~/.config/zsh`) |
 | `.config/zsh/.zshrc` | Interactive shells: mise activation, sheldon, Starship (deployed to `~/.config/zsh`) |

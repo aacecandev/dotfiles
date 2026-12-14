@@ -25,7 +25,7 @@ pre-commit run shellcheck --files install.sh
 # buildx build (runs install.sh), then one `docker run -it --rm` with live
 # output: reinstall + state diff (idempotence), then tests/checks.sh.
 # Logs land in logs/<UTC timestamp>/; failures are collected in errors.log.
-# Requires GITHUB_TOKEN age-encrypted in mise.local.toml; see docs/github-token.md.
+# Requires GITHUB_TOKEN age-encrypted in ~/.config/mise/config.local.toml; see docs/github-token.md.
 mise exec -- sh tests/run.sh
 
 # Interactive aarch64 Termux shell under QEMU (manual, privileged)
@@ -68,7 +68,7 @@ pulls.
 | Path | Owns |
 | --- | --- |
 | `mise.toml` | Bootstrap: `[dotfiles]` entries, `[vars]` defaults, `[bootstrap.packages]`, hooks, login shell |
-| `.config/mise/config.toml` | Pinned tool versions (`[tools]`) |
+| `.config/mise/` | Deployed as `~/.config/mise` (directory symlink). `config.toml`: pinned tool versions (`[tools]`), shared `[settings]`. `config.local.toml`: gitignored, the age-encrypted `GITHUB_TOKEN` |
 | `.config/zsh/` | Shell startup (`.zshenv`, `.zprofile`, `.zshrc`), completion, keybindings and functions (`*.zsh`), deployed to `~/.config/zsh` (`ZDOTDIR`) |
 | `.config/sheldon/plugins.toml` | Zsh plugins (sheldon), pinned to release tags |
 | `.config/starship/starship.toml` | Prompt theme |
@@ -80,7 +80,7 @@ pulls.
 | `Dockerfile` | Disposable Ubuntu 26.04 image (pinned by digest) used to test the bootstrap |
 | `tests/` | `run.sh` (host-side runner), `container.sh` (in-container steps and idempotence diff), `checks.sh` (in-container assertions) |
 | `docs/` | Guides: `private-settings.md` (required `mise.local.toml` vars), `github-token.md` (test setup), `renovate.md` (version updates, GitHub App setup), `neovim-shortcuts.md` (custom Neovim keymaps), `gpu-passthrough.md` (`bind-gpu-vfio` / `unbind-gpu-vfio`) |
-| `mise.local.toml` | Git-ignored, machine-local: private `[vars]` and the encrypted `GITHUB_TOKEN`. Never commit it; only the owner writes it |
+| `mise.local.toml` | Git-ignored, machine-local: private `[vars]`. Never commit it; only the owner writes it. The encrypted `GITHUB_TOKEN` lives in the global `~/.config/mise/config.local.toml` instead (`docs/github-token.md`) |
 | `mise.local.toml.example` | Tracked, commented template for `mise.local.toml`; lists every private var with a placeholder |
 | `logs/` | Test run logs and `errors.log`; git-ignored, never commit its contents |
 | `.pre-commit-config.yaml` | Lint, format, and secret-scanning gates |

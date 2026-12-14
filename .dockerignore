@@ -1,0 +1,8 @@
+# Machine-local files that must never reach the test image (docs/github-token.md).
+# The Dockerfile copies .config/ whole, and the build context includes
+# gitignored files.
+mise.local.toml
+.config/mise/config.local.toml
+.config/mise/age.txt
+.config/mise/.atl/
+logs/

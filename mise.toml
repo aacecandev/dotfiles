@@ -27,7 +27,9 @@
 "~/.config/zsh/.zprofile" = { source = ".config/zsh/.zprofile", mode = "symlink" }
 
 # Global mise tools config: symlink it so `mise install` picks up nvim et al.
-"~/.config/mise/config.toml" = { source = ".config/mise/config.toml", mode = "symlink" }
+# The whole directory, so the gitignored config.local.toml (age-encrypted
+# GITHUB_TOKEN, docs/github-token.md) lives in this checkout too.
+"~/.config/mise" = { source = ".config/mise", mode = "symlink" }
 
 # Zsh plugin list for sheldon: symlink into the repo so edits track in git.
 "~/.config/sheldon/plugins.toml" = { source = ".config/sheldon/plugins.toml", mode = "symlink" }
