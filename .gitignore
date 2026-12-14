@@ -21,8 +21,13 @@ id_ed25519.*
 .gnupg/random_seed
 .gnupg/S.*
 .gnupg/.#*
-# Machine-local mise config (age-encrypted GITHUB_TOKEN); see docs/github-token.md.
+# Machine-local mise config: private [vars] (git_*, atuin_sync_address); see docs/private-settings.md.
 mise.local.toml
+# ~/.config/mise is a symlink to .config/mise: keep its machine-local files out.
+# config.local.toml holds the age-encrypted GITHUB_TOKEN (docs/github-token.md).
+.config/mise/config.local.toml
+.config/mise/age.txt
+.config/mise/.atl/
 
 # ── Runtime / build / tooling caches ───────────────────────────────────────
 __pycache__/

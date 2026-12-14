@@ -1,5 +1,14 @@
 # Global mise tools config, deployed to ~/.config/mise/config.toml.
 # Tools listed here are installed by `mise install` / `mise bootstrap`.
+
+# age-encrypted [env] values (GITHUB_TOKEN in ~/.config/mise/config.local.toml)
+# need experimental features. See docs/github-token.md.
+# https://mise.jdx.dev/environments/secrets/age.html
+[settings]
+experimental = true
+# Decrypt with the age identity sops already uses, not ~/.config/mise/age.txt.
+age.key_file = "~/.config/sops/age/keys.txt"
+
 [tools]
 7zip = "26.06"
 ansible = "14.6.0"
