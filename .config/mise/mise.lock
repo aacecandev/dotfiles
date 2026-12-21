@@ -1043,74 +1043,75 @@ url_api = "https://api.github.com/repos/cli/cli/releases/assets/829691011"
 provenance = "github-attestations"
 
 [[tools."github:KevenGoncalves/lig"]]
-version = "1.4.8"
+version = "1.4.11"
 backend = "github:KevenGoncalves/lig"
-specifiers = ["1.4.8"]
+specifiers = ["v1.4.11"]
 
 [tools."github:KevenGoncalves/lig"."platforms.linux-arm64"]
-checksum = "sha256:b48a4ddcc19033d8c031f85a93da792c656729626d61012994ec69c458d7668d"
+checksum = "sha256:46e73fe9bbb834f7720873a40639cde5c5fb8242e8c9f87e99835e5abc304637"
 checksum_source = "mise-versions"
-url = "https://github.com/KevenGoncalves/lig/releases/download/v1.4.8/lig-1.4.8-aarch64-unknown-linux-gnu.tar.gz"
-url_api = "https://api.github.com/repos/KevenGoncalves/lig/releases/assets/832218627"
+url = "https://github.com/KevenGoncalves/lig/releases/download/v1.4.11/lig-1.4.11-aarch64-unknown-linux-gnu.tar.gz"
+url_api = "https://api.github.com/repos/KevenGoncalves/lig/releases/assets/878346996"
 
 [tools."github:KevenGoncalves/lig"."platforms.linux-arm64-musl"]
-checksum = "sha256:1351de67c8666b92c0d97dabab2d99974c126bf8799524f74089b8a230956f76"
+checksum = "sha256:87f5d64ba0825a72a04c906732e20265d00683307fa08e5968432cc811345693"
 checksum_source = "mise-versions"
-url = "https://github.com/KevenGoncalves/lig/releases/download/v1.4.8/lig-1.4.8-aarch64-unknown-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/KevenGoncalves/lig/releases/assets/832218639"
+url = "https://github.com/KevenGoncalves/lig/releases/download/v1.4.11/lig-1.4.11-aarch64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/KevenGoncalves/lig/releases/assets/878347023"
 
 [tools."github:KevenGoncalves/lig"."platforms.linux-x64"]
-checksum = "sha256:3be75ac50bfeb9cae42aa0a44699b49a5a6ff8e7333cf0609c9fb070be8193b9"
-url = "https://github.com/KevenGoncalves/lig/releases/download/v1.4.8/lig-1.4.8-x86_64-unknown-linux-gnu.tar.gz"
-url_api = "https://api.github.com/repos/KevenGoncalves/lig/releases/assets/832218707"
+checksum = "sha256:666ac2cf4c1b4fc974b018e458668585caa339426bbfad6a3991a32890e3cb94"
+checksum_source = "mise-versions"
+url = "https://github.com/KevenGoncalves/lig/releases/download/v1.4.11/lig-1.4.11-x86_64-unknown-linux-gnu.tar.gz"
+url_api = "https://api.github.com/repos/KevenGoncalves/lig/releases/assets/878347083"
 
 [tools."github:KevenGoncalves/lig"."platforms.linux-x64-baseline"]
-checksum = "sha256:3be75ac50bfeb9cae42aa0a44699b49a5a6ff8e7333cf0609c9fb070be8193b9"
+checksum = "sha256:666ac2cf4c1b4fc974b018e458668585caa339426bbfad6a3991a32890e3cb94"
 checksum_source = "mise-versions"
-url = "https://github.com/KevenGoncalves/lig/releases/download/v1.4.8/lig-1.4.8-x86_64-unknown-linux-gnu.tar.gz"
-url_api = "https://api.github.com/repos/KevenGoncalves/lig/releases/assets/832218707"
+url = "https://github.com/KevenGoncalves/lig/releases/download/v1.4.11/lig-1.4.11-x86_64-unknown-linux-gnu.tar.gz"
+url_api = "https://api.github.com/repos/KevenGoncalves/lig/releases/assets/878347083"
 
 [tools."github:KevenGoncalves/lig"."platforms.linux-x64-musl"]
-checksum = "sha256:ee435df54890cb8e364e7c3e8d8b49285ae47d8a753c22735274e7ad3e63f383"
+checksum = "sha256:8094d03e1f1b11a65f3e4e7193912edcdf12de5e03fd5cf0a24ac016703f8f8b"
 checksum_source = "mise-versions"
-url = "https://github.com/KevenGoncalves/lig/releases/download/v1.4.8/lig-1.4.8-x86_64-unknown-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/KevenGoncalves/lig/releases/assets/832218733"
+url = "https://github.com/KevenGoncalves/lig/releases/download/v1.4.11/lig-1.4.11-x86_64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/KevenGoncalves/lig/releases/assets/878347109"
 
 [tools."github:KevenGoncalves/lig"."platforms.linux-x64-musl-baseline"]
-checksum = "sha256:ee435df54890cb8e364e7c3e8d8b49285ae47d8a753c22735274e7ad3e63f383"
+checksum = "sha256:8094d03e1f1b11a65f3e4e7193912edcdf12de5e03fd5cf0a24ac016703f8f8b"
 checksum_source = "mise-versions"
-url = "https://github.com/KevenGoncalves/lig/releases/download/v1.4.8/lig-1.4.8-x86_64-unknown-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/KevenGoncalves/lig/releases/assets/832218733"
+url = "https://github.com/KevenGoncalves/lig/releases/download/v1.4.11/lig-1.4.11-x86_64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/KevenGoncalves/lig/releases/assets/878347109"
 
 [tools."github:KevenGoncalves/lig"."platforms.macos-arm64"]
-checksum = "sha256:1e5ddc6467e94e3d5b5e45b9b9e0c92085583a9d59fd59ac07fb4ed13341fdcd"
+checksum = "sha256:79840c47605a4794d4776cfa20681076a7500cf42d360024eb0c32bd9464c372"
 checksum_source = "mise-versions"
-url = "https://github.com/KevenGoncalves/lig/releases/download/v1.4.8/lig-1.4.8-aarch64-apple-darwin.tar.gz"
-url_api = "https://api.github.com/repos/KevenGoncalves/lig/releases/assets/832218586"
+url = "https://github.com/KevenGoncalves/lig/releases/download/v1.4.11/lig-1.4.11-aarch64-apple-darwin.tar.gz"
+url_api = "https://api.github.com/repos/KevenGoncalves/lig/releases/assets/878346961"
 
 [tools."github:KevenGoncalves/lig"."platforms.macos-x64"]
-checksum = "sha256:304431784e3b86abc2eb292c7c59aef53ece730ce8a85b8f8d0d682205676d91"
+checksum = "sha256:bbc2a2c96ee8811a7ae8814e301cea57fec8cb8adda06c1e2e76077bedcbf0bf"
 checksum_source = "mise-versions"
-url = "https://github.com/KevenGoncalves/lig/releases/download/v1.4.8/lig-1.4.8-x86_64-apple-darwin.tar.gz"
-url_api = "https://api.github.com/repos/KevenGoncalves/lig/releases/assets/832218651"
+url = "https://github.com/KevenGoncalves/lig/releases/download/v1.4.11/lig-1.4.11-x86_64-apple-darwin.tar.gz"
+url_api = "https://api.github.com/repos/KevenGoncalves/lig/releases/assets/878347045"
 
 [tools."github:KevenGoncalves/lig"."platforms.macos-x64-baseline"]
-checksum = "sha256:304431784e3b86abc2eb292c7c59aef53ece730ce8a85b8f8d0d682205676d91"
+checksum = "sha256:bbc2a2c96ee8811a7ae8814e301cea57fec8cb8adda06c1e2e76077bedcbf0bf"
 checksum_source = "mise-versions"
-url = "https://github.com/KevenGoncalves/lig/releases/download/v1.4.8/lig-1.4.8-x86_64-apple-darwin.tar.gz"
-url_api = "https://api.github.com/repos/KevenGoncalves/lig/releases/assets/832218651"
+url = "https://github.com/KevenGoncalves/lig/releases/download/v1.4.11/lig-1.4.11-x86_64-apple-darwin.tar.gz"
+url_api = "https://api.github.com/repos/KevenGoncalves/lig/releases/assets/878347045"
 
 [tools."github:KevenGoncalves/lig"."platforms.windows-x64"]
-checksum = "sha256:58c80c34560084fac4b6f3f413c4e62e294f228bd8d6937bd19fd1219d8fa699"
+checksum = "sha256:66b09b5765bf2096ddb2052cbacf0875f13a65fec691b9d988de3f62370006e7"
 checksum_source = "mise-versions"
-url = "https://github.com/KevenGoncalves/lig/releases/download/v1.4.8/lig-1.4.8-x86_64-pc-windows-msvc.zip"
-url_api = "https://api.github.com/repos/KevenGoncalves/lig/releases/assets/832218670"
+url = "https://github.com/KevenGoncalves/lig/releases/download/v1.4.11/lig-1.4.11-x86_64-pc-windows-msvc.zip"
+url_api = "https://api.github.com/repos/KevenGoncalves/lig/releases/assets/878347069"
 
 [tools."github:KevenGoncalves/lig"."platforms.windows-x64-baseline"]
-checksum = "sha256:58c80c34560084fac4b6f3f413c4e62e294f228bd8d6937bd19fd1219d8fa699"
+checksum = "sha256:66b09b5765bf2096ddb2052cbacf0875f13a65fec691b9d988de3f62370006e7"
 checksum_source = "mise-versions"
-url = "https://github.com/KevenGoncalves/lig/releases/download/v1.4.8/lig-1.4.8-x86_64-pc-windows-msvc.zip"
-url_api = "https://api.github.com/repos/KevenGoncalves/lig/releases/assets/832218670"
+url = "https://github.com/KevenGoncalves/lig/releases/download/v1.4.11/lig-1.4.11-x86_64-pc-windows-msvc.zip"
+url_api = "https://api.github.com/repos/KevenGoncalves/lig/releases/assets/878347069"
 
 [[tools.glab]]
 version = "1.133.0"
