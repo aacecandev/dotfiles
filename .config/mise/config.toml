@@ -73,4 +73,4 @@ zoxide = "0.10.0"
 "go:github.com/Bahaaio/pomo" = "1.2.1"
 # lig: terminal autocomplete (not in the mise registry; GitHub release binaries).
 # https://github.com/KevenGoncalves/lig
-"github:KevenGoncalves/lig" = "1.4.8"
+"github:KevenGoncalves/lig" = "v1.4.11"
