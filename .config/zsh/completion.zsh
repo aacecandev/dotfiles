@@ -93,10 +93,13 @@ zstyle ':completion:*' complete-options true
 
 zstyle ':completion:*' file-sort modification
 
-zstyle ':completion:*:*:*:*:corrections' format '%F{yellow}!- %d (errors: %e) -!%f'
-zstyle ':completion:*:*:*:*:descriptions' format '%F{blue}-- %D %d --%f'
-zstyle ':completion:*:*:*:*:messages' format ' %F{purple} -- %d --%f'
-zstyle ':completion:*:*:*:*:warnings' format ' %F{red}-- no matches found --%f'
+# No colors or other terminal codes in these headings: zsh-autocomplete lays out
+# the list in a subshell without a terminal, where they crash zsh 5.9 and leave
+# core dumps. https://github.com/marlonrichert/zsh-autocomplete/issues/854
+zstyle ':completion:*:*:*:*:corrections' format '!- %d (errors: %e) -!'
+zstyle ':completion:*:*:*:*:descriptions' format '-- %D %d --'
+zstyle ':completion:*:*:*:*:messages' format '  -- %d --'
+zstyle ':completion:*:*:*:*:warnings' format ' -- no matches found --'
 # zstyle ':completion:*:default' list-prompt '%S%M matches%s'
 # Colors for files and directory
 zstyle ':completion:*:*:*:*:default' list-colors ${(s.:.)LS_COLORS}
