@@ -87,6 +87,11 @@ check 'llama.cpp functions load' zsh -lic \
 check 'qwen4 without a model prints the download command' zsh -lic \
     'out="$(qwen4 2>&1)"; [[ $? -eq 1 && "$out" == *"hf download unsloth/Qwen4-35B-A3B-GGUF"* ]]'
 
+# intelli-shell: a plain search needs SQLite's log(), missing in some builds.
+check 'intelli-shell searches its database' zsh -lic 'intelli-shell search git'
+check 'intelli-shell keys are bound and Ctrl+L still clears' zsh -lic \
+    '[[ "$(bindkey "^@")" == *_intelli_search && "$(bindkey "^O")" == *_intelli_variable && "$(bindkey "^L")" == *clear-screen ]]'
+
 check 'vim-plug installed' test -f "$HOME/.vim/autoload/plug.vim"
 check 'vim loads ~/.vimrc headless' zsh -lic 'vim -E -s -u ~/.vimrc +qall'
 

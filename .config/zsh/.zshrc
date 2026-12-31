@@ -80,6 +80,17 @@ for file in "${DEFAULT_SOURCES[@]}"; do
 done
 unset file DEFAULT_SOURCES
 
+# intelli-shell: Ctrl+Space searches commands (Ctrl+X inside asks the AI),
+# Ctrl+B bookmarks the current line and Ctrl+X fixes a failing command.
+# Ctrl+O fills in {{variables}}: its default, Ctrl+L, stays clear-screen.
+# Esc must not erase the line, so its binding is skipped.
+# https://lasantosr.github.io/intelli-shell/
+if (type intelli-shell &>/dev/null); then
+    INTELLI_VARIABLE_HOTKEY='^o'
+    INTELLI_SKIP_ESC_BIND=1
+    eval "$(intelli-shell init zsh)"
+fi
+
 # load zsh keybindings
 # https://github.com/zsh-users/zsh/tree/master/Functions/Zle
 autoload -Uz zkbd

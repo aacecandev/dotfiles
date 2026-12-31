@@ -1113,6 +1113,77 @@ checksum_source = "mise-versions"
 url = "https://github.com/KevenGoncalves/lig/releases/download/v1.4.12/lig-1.4.12-x86_64-pc-windows-msvc.zip"
 url_api = "https://api.github.com/repos/KevenGoncalves/lig/releases/assets/921783742"
 
+[[tools."github:lasantosr/intelli-shell"]]
+version = "4.0.0"
+backend = "github:lasantosr/intelli-shell"
+specifiers = ["4.0.0"]
+
+[tools."github:lasantosr/intelli-shell"."platforms.linux-arm64"]
+checksum = "sha256:4612660d612191763df312164bff4982e01145f87fc163d2cb1938d9251bc297"
+checksum_source = "mise-versions"
+url = "https://github.com/lasantosr/intelli-shell/releases/download/v4.0.0/intelli-shell-aarch64-unknown-linux-gnu.tar.gz"
+url_api = "https://api.github.com/repos/lasantosr/intelli-shell/releases/assets/866282683"
+
+[tools."github:lasantosr/intelli-shell"."platforms.linux-arm64-musl"]
+checksum = "sha256:97c152d5c00a248682fbe5c59afc9062edfc0e13f1424ab86e655976d2793333"
+checksum_source = "mise-versions"
+url = "https://github.com/lasantosr/intelli-shell/releases/download/v4.0.0/intelli-shell-aarch64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/lasantosr/intelli-shell/releases/assets/866279852"
+
+[tools."github:lasantosr/intelli-shell"."platforms.linux-x64"]
+checksum = "sha256:ce21c0fa4dd23114a24cb7fbc4db2975a4dd5af0a9428959e75662e7b1965c2c"
+checksum_source = "mise-versions"
+url = "https://github.com/lasantosr/intelli-shell/releases/download/v4.0.0/intelli-shell-x86_64-unknown-linux-gnu.tar.gz"
+url_api = "https://api.github.com/repos/lasantosr/intelli-shell/releases/assets/866269348"
+
+[tools."github:lasantosr/intelli-shell"."platforms.linux-x64-baseline"]
+checksum = "sha256:ce21c0fa4dd23114a24cb7fbc4db2975a4dd5af0a9428959e75662e7b1965c2c"
+checksum_source = "mise-versions"
+url = "https://github.com/lasantosr/intelli-shell/releases/download/v4.0.0/intelli-shell-x86_64-unknown-linux-gnu.tar.gz"
+url_api = "https://api.github.com/repos/lasantosr/intelli-shell/releases/assets/866269348"
+
+[tools."github:lasantosr/intelli-shell"."platforms.linux-x64-musl"]
+checksum = "sha256:e3e5d257e5fcbcb6a926d087a483d6d290610109ca578236b5149d7cda9c0a8d"
+checksum_source = "mise-versions"
+url = "https://github.com/lasantosr/intelli-shell/releases/download/v4.0.0/intelli-shell-x86_64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/lasantosr/intelli-shell/releases/assets/866272628"
+
+[tools."github:lasantosr/intelli-shell"."platforms.linux-x64-musl-baseline"]
+checksum = "sha256:e3e5d257e5fcbcb6a926d087a483d6d290610109ca578236b5149d7cda9c0a8d"
+checksum_source = "mise-versions"
+url = "https://github.com/lasantosr/intelli-shell/releases/download/v4.0.0/intelli-shell-x86_64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/lasantosr/intelli-shell/releases/assets/866272628"
+
+[tools."github:lasantosr/intelli-shell"."platforms.macos-arm64"]
+checksum = "sha256:53494c496e38682af641c36a5ac801d1793786d218562748c9e132330c4c65aa"
+checksum_source = "mise-versions"
+url = "https://github.com/lasantosr/intelli-shell/releases/download/v4.0.0/intelli-shell-aarch64-apple-darwin.tar.gz"
+url_api = "https://api.github.com/repos/lasantosr/intelli-shell/releases/assets/866334531"
+
+[tools."github:lasantosr/intelli-shell"."platforms.macos-x64"]
+checksum = "sha256:41dab94d19ea6c9a365476a7faa06c8589cab23fc339ed8f87375c7fa4bc55a5"
+checksum_source = "mise-versions"
+url = "https://github.com/lasantosr/intelli-shell/releases/download/v4.0.0/intelli-shell-x86_64-apple-darwin.tar.gz"
+url_api = "https://api.github.com/repos/lasantosr/intelli-shell/releases/assets/866289195"
+
+[tools."github:lasantosr/intelli-shell"."platforms.macos-x64-baseline"]
+checksum = "sha256:41dab94d19ea6c9a365476a7faa06c8589cab23fc339ed8f87375c7fa4bc55a5"
+checksum_source = "mise-versions"
+url = "https://github.com/lasantosr/intelli-shell/releases/download/v4.0.0/intelli-shell-x86_64-apple-darwin.tar.gz"
+url_api = "https://api.github.com/repos/lasantosr/intelli-shell/releases/assets/866289195"
+
+[tools."github:lasantosr/intelli-shell"."platforms.windows-x64"]
+checksum = "sha256:fa47876306d6cacec339fb032188a95f60782406d98e6f12e093b6fc328adfd8"
+checksum_source = "mise-versions"
+url = "https://github.com/lasantosr/intelli-shell/releases/download/v4.0.0/intelli-shell-x86_64-pc-windows-msvc.zip"
+url_api = "https://api.github.com/repos/lasantosr/intelli-shell/releases/assets/866290431"
+
+[tools."github:lasantosr/intelli-shell"."platforms.windows-x64-baseline"]
+checksum = "sha256:fa47876306d6cacec339fb032188a95f60782406d98e6f12e093b6fc328adfd8"
+checksum_source = "mise-versions"
+url = "https://github.com/lasantosr/intelli-shell/releases/download/v4.0.0/intelli-shell-x86_64-pc-windows-msvc.zip"
+url_api = "https://api.github.com/repos/lasantosr/intelli-shell/releases/assets/866290431"
+
 [[tools.glab]]
 version = "1.133.0"
 backend = "gitlab:gitlab-org/cli"
