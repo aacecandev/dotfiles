@@ -15,6 +15,9 @@ system packages, pinned CLI tools, shell, prompt, editors, and fonts.
   managed by sheldon (zsh-completions, zsh-autocomplete, zsh-autosuggestions,
   zsh-syntax-highlighting). `~/.zshenv` sets `ZDOTDIR=~/.config/zsh`, so every
   other zsh startup file, and the history (`.zhistory`), lives there.
+  [intelli-shell](https://github.com/lasantosr/intelli-shell) adds Ctrl+Space
+  (search commands; Ctrl+X inside asks the AI), Ctrl+B (bookmark), Ctrl+O
+  (fill in variables) and Ctrl+X (fix a failing command).
 - **Editors**: Vim with vim-plug (plugins installed headlessly) and a LazyVim
   based Neovim config.
 - **Git**: shared settings, aliases, delta integration, and a global gitignore.
