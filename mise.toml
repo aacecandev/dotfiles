@@ -41,6 +41,10 @@
 # Starship prompt config: symlink into the repo so edits track in git.
 "~/.config/starship/starship.toml" = { source = ".config/starship/starship.toml", mode = "symlink" }
 
+# intelli-shell config: symlink into the repo so edits track in git. Its AI model
+# is the local server started by `qwen4`. API keys come from the environment.
+"~/.config/intelli-shell/config.toml" = { source = ".config/intelli-shell/config.toml", mode = "symlink" }
+
 # vim config: symlink to ~/.vimrc (vim's default) so edits track in git.
 "~/.vimrc" = { source = ".config/vim/.vimrc", mode = "symlink" }
 

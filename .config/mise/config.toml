@@ -71,9 +71,6 @@ yarn = "4.19.0"
 zig = "0.17.1"
 zoxide = "0.10.0"
 "go:github.com/Bahaaio/pomo" = "1.2.1"
-# lig: terminal autocomplete (not in the mise registry; GitHub release binaries).
-# https://github.com/KevenGoncalves/lig
-"github:KevenGoncalves/lig" = "v1.4.12"
 # intelli-shell: command bookmarks and AI suggestions (Ctrl+Space). Use the release
 # binary: `cargo install` builds SQLite without log() and every search fails.
 # https://github.com/lasantosr/intelli-shell

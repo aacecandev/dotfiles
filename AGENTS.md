@@ -72,6 +72,7 @@ pulls.
 | `.config/zsh/` | Shell startup (`.zshenv`, `.zprofile`, `.zshrc`), completion, keybindings and functions (`*.zsh`), deployed to `~/.config/zsh` (`ZDOTDIR`) |
 | `.config/sheldon/plugins.toml` | Zsh plugins (sheldon), pinned to release tags |
 | `.config/starship/starship.toml` | Prompt theme |
+| `.config/intelli-shell/config.toml` | intelli-shell AI models and prompts. API keys are read from the environment; never write them here |
 | `.config/vim/.vimrc` | Vim config (vim-plug) |
 | `.config/nvim/` | Neovim config (LazyVim), plugin lock in `lazy-lock.json` |
 | `.config/git/config.tera` | Git config template rendered to `~/.config/git/config` |
