@@ -92,6 +92,10 @@ check 'intelli-shell searches its database' zsh -lic 'intelli-shell search git'
 check 'intelli-shell keys are bound and Ctrl+L still clears' zsh -lic \
     '[[ "$(bindkey "^@")" == *_intelli_search && "$(bindkey "^O")" == *_intelli_variable && "$(bindkey "^L")" == *clear-screen ]]'
 
+# Terminal codes in completion headings crash zsh (zsh-autocomplete issue 854).
+check 'completion headings have no terminal codes' sh -c \
+    '! grep -E "^zstyle .:completion:.* format .*%[FKBSU{]" "$HOME/.config/zsh/completion.zsh"'
+
 check 'vim-plug installed' test -f "$HOME/.vim/autoload/plug.vim"
 check 'vim loads ~/.vimrc headless' zsh -lic 'vim -E -s -u ~/.vimrc +qall'
 
