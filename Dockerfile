@@ -27,6 +27,7 @@ USER test
 WORKDIR /home/test/dotfiles
 COPY --chown=test:test install.sh mise.toml ./
 COPY --chown=test:test .config ./.config
+COPY --chown=test:test .local ./.local
 
 # Put mise on PATH for interactive use once it's installed.
 ENV PATH="/home/test/.local/bin:${PATH}"

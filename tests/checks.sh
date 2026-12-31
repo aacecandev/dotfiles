@@ -79,6 +79,14 @@ check 'zsh plugins load (autocomplete, autosuggestions, syntax-highlighting)' zs
 # see _comps; assert the plugin's only effect: its src/ directory is on fpath.
 check 'zsh-completions on fpath' zsh -lic '(( ${fpath[(I)*zsh-completions/src]} ))'
 
+# llama.cpp functions: no GPU or model here, so check that the tuner runs, the
+# functions load, and a missing model gives the download command.
+check 'moe-cache-tune.py runs' "$HOME/.local/lib/moe-cache-tune.py" --help
+check 'llama.cpp functions load' zsh -lic \
+    '(( $+functions[qwen4] && $+functions[llama-moe-tune] && $+functions[llama-moe-bench] ))'
+check 'qwen4 without a model prints the download command' zsh -lic \
+    'out="$(qwen4 2>&1)"; [[ $? -eq 1 && "$out" == *"hf download unsloth/Qwen4-35B-A3B-GGUF"* ]]'
+
 check 'vim-plug installed' test -f "$HOME/.vim/autoload/plug.vim"
 check 'vim loads ~/.vimrc headless' zsh -lic 'vim -E -s -u ~/.vimrc +qall'
 

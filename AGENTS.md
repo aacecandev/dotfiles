@@ -76,10 +76,11 @@ pulls.
 | `.config/nvim/` | Neovim config (LazyVim), plugin lock in `lazy-lock.json` |
 | `.config/git/config.tera` | Git config template rendered to `~/.config/git/config` |
 | `.config/git/ignore` | Global gitignore, symlinked to `~/.config/git/ignore` |
+| `.local/lib/moe-cache-tune.py` | Vendored llama.cpp script, symlinked to `~/.local/lib`. Update it together with `_LLAMA_CPP_VERSION` in `functions_gpu.zsh`; Renovate does not track either |
 | `install.sh` | POSIX entry point: prerequisites, mise, `mise bootstrap` |
 | `Dockerfile` | Disposable Ubuntu 26.04 image (pinned by digest) used to test the bootstrap |
 | `tests/` | `run.sh` (host-side runner), `container.sh` (in-container steps and idempotence diff), `checks.sh` (in-container assertions) |
-| `docs/` | Guides: `private-settings.md` (required `mise.local.toml` vars), `github-token.md` (test setup), `renovate.md` (version updates, GitHub App setup), `neovim-shortcuts.md` (custom Neovim keymaps), `gpu-passthrough.md` (`bind-gpu-vfio` / `unbind-gpu-vfio`) |
+| `docs/` | Guides: `private-settings.md` (required `mise.local.toml` vars), `github-token.md` (test setup), `renovate.md` (version updates, GitHub App setup), `neovim-shortcuts.md` (custom Neovim keymaps), `gpu-passthrough.md` (`bind-gpu-vfio` / `unbind-gpu-vfio`), `llama-moe-cache.md` (`qwen4`, `llama-moe-tune`, `llama-moe-bench`) |
 | `mise.local.toml` | Git-ignored, machine-local: private `[vars]`. Never commit it; only the owner writes it. The encrypted `GITHUB_TOKEN` lives in the global `~/.config/mise/config.local.toml` instead (`docs/github-token.md`) |
 | `mise.local.toml.example` | Tracked, commented template for `mise.local.toml`; lists every private var with a placeholder |
 | `logs/` | Test run logs and `errors.log`; git-ignored, never commit its contents |
@@ -90,12 +91,14 @@ Each kind of change belongs in one place:
 - **OS packages** go only in `[bootstrap.packages]` in `mise.toml`.
   `install.sh` and the `Dockerfile` install only what is needed to download
   mise (curl, CA roots, sudo). Do not add packages there.
-- **Developer tools** go only in `.config/mise/config.toml`.
+- **Developer tools** go only in `.config/mise/config.toml`. The exception is
+  llama.cpp: a 223 MB CUDA build that `functions_gpu.zsh` pins and installs on
+  first use with `mise exec`, so the bootstrap never downloads it.
 - **New config files** go under `.config/<tool>/` and are deployed by adding
   a `[dotfiles]` entry in `mise.toml`. Do not drop new files at the repository
   root.
 - **Shell functions** go in `.config/zsh/functions.zsh` (fzf helpers in
-  `functions_fzf.zsh`, GPU passthrough in `functions_gpu.zsh`) and aliases in `aliases.zsh`, not inline in `.zshrc`. A new `.config/zsh/*.zsh`
+  `functions_fzf.zsh`, GPU passthrough and llama.cpp in `functions_gpu.zsh`) and aliases in `aliases.zsh`, not inline in `.zshrc`. A new `.config/zsh/*.zsh`
   file needs its own `[dotfiles]` symlink entry in `mise.toml`.
 - **Post-install steps** (downloads, plugin installs) go in
   `[bootstrap.hooks.*]` in `mise.toml`, not in `install.sh`.
