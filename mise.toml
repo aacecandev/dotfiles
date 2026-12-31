@@ -26,6 +26,10 @@
 # See https://mise.jdx.dev/bootstrap/shell.html
 "~/.config/zsh/.zprofile" = { source = ".config/zsh/.zprofile", mode = "symlink" }
 
+# MoE cache tuner for llama.cpp, used by llama-moe-tune (functions_gpu.zsh).
+# See docs/llama-moe-cache.md
+"~/.local/lib/moe-cache-tune.py" = { source = ".local/lib/moe-cache-tune.py", mode = "symlink" }
+
 # Global mise tools config: symlink it so `mise install` picks up nvim et al.
 # The whole directory, so the gitignored config.local.toml (age-encrypted
 # GITHUB_TOKEN, docs/github-token.md) lives in this checkout too.

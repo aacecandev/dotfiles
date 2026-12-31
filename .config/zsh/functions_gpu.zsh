@@ -107,3 +107,195 @@ unbind-gpu-vfio() {
     sudo update-initramfs -u || return 1
     print "Done. Reboot, then check: lspci -nnk -d 10de:  (expect: Kernel driver in use: nvidia)"
 }
+
+#==========================================================
+# Local LLM: Qwen4-35B-A3B on one NVIDIA GPU with llama.cpp and its MoE cache.
+#
+# The model does not fit in VRAM. Its MoE experts stay in RAM and the cache
+# keeps the most used ones on the GPU.
+#   qwen4            serve the model (web UI and OpenAI-compatible API)
+#   llama-moe-tune   find the best cache size and CPU share for this machine
+#   llama-moe-bench  measure real chat speed for each configuration
+# All three take another model as their first argument: -m <file.gguf>. It must
+# be a MoE model, and its experts should fit in RAM. For a split model pass the
+# first part.
+# Guide: docs/llama-moe-cache.md
+# https://github.com/ggml-org/llama.cpp/blob/b13866/docs/moe-cache.md
+
+# Pinned llama.cpp build. mise downloads it the first time a function needs it,
+# so machines without an NVIDIA GPU never do. The binary needs the CUDA 13
+# runtime (libcudart.so.13, libcublas.so.13) from the system.
+# Update ~/.local/lib/moe-cache-tune.py to the same tag: it parses server logs.
+_LLAMA_CPP_VERSION=b13866
+_LLAMA_CPP_TOOL="github:ggml-org/llama.cpp[asset_pattern=llama-${_LLAMA_CPP_VERSION}-bin-ubuntu-cuda-13.5-x64.tar.gz]@${_LLAMA_CPP_VERSION}"
+_LLAMA_MOE_REPO=unsloth/Qwen4-35B-A3B-GGUF
+_LLAMA_MOE_QUANT=UD-IQ4_XS
+
+# Arguments shared by the three functions:
+#   -c 32768         context size in tokens; a larger one takes VRAM from the cache
+#   -t 8             CPU threads: physical performance cores, not hyperthreads
+#                    or E-cores. Override with LLAMA_THREADS=<n>
+#   --lazy-mode on   read the 11 GB embedding table from disk row by row
+#                    instead of keeping it in RAM
+_llama_moe_common_args() {
+    reply=(-c 32768 -t "${LLAMA_THREADS:-8}" --lazy-mode on)
+}
+
+# Arguments for a fixed cache size, as moe-cache-tune.py expects them:
+#   -cmoe            keep all MoE experts in RAM (the cache copies them to VRAM)
+#   -ngl 99          put every layer, except those experts, on the GPU
+#   --fit off        do not let llama.cpp change these arguments to fit VRAM
+_LLAMA_MOE_FIXED_ARGS=(-cmoe -ngl 99 --fit off)
+
+# Run a command with the pinned llama.cpp on PATH
+_llama_cpp_exec() {
+    mise exec "$_LLAMA_CPP_TOOL" -- "$@"
+}
+
+# Set REPLY to the first file of the model: $LLAMA_MODEL, or the newest
+# snapshot in the Hugging Face cache (llama.cpp finds the other parts itself)
+_llama_moe_model() {
+    local hub="${HF_HUB_CACHE:-${HF_HOME:-$HOME/.cache/huggingface}/hub}"
+    local -a found
+    if [[ -n "${LLAMA_MODEL:-}" ]]; then
+        if [[ ! -r "$LLAMA_MODEL" ]]; then
+            print -u2 "LLAMA_MODEL is not a readable file: $LLAMA_MODEL"
+            return 1
+        fi
+        found=("$LLAMA_MODEL")
+    else
+        found=("$hub/models--${_LLAMA_MOE_REPO/\//--}"/snapshots/*/"$_LLAMA_MOE_QUANT"/*-00001-of-*.gguf(Nom))
+    fi
+    if (( ! $#found )); then
+        print -u2 "Model not found: $_LLAMA_MOE_REPO ($_LLAMA_MOE_QUANT) in $hub"
+        print -u2 "Download it (30 GB) with:"
+        print -u2 "  uvx --from huggingface_hub hf download $_LLAMA_MOE_REPO --include '$_LLAMA_MOE_QUANT/*'"
+        return 1
+    fi
+    REPLY="$found[1]"
+}
+
+# Without the CUDA runtime llama.cpp silently falls back to the CPU: stop instead
+_llama_moe_check_gpu() {
+    if ! _llama_cpp_exec llama-server --list-devices 2>/dev/null | grep -q CUDA; then
+        print -u2 "llama.cpp sees no CUDA device. Check nvidia-smi and: ldconfig -p | grep libcudart.so.13"
+        return 1
+    fi
+}
+
+# Usage: qwen4 [-m <file.gguf>] [llama-server args...]   e.g. qwen4 --port 9000
+# Serves the model on http://127.0.0.1:8080 until Ctrl+C. Extra arguments come
+# last, so they override the defaults.
+#   --port 8080      set here because this llama.cpp build defaults to 9931.
+#                    Change it with --port <n> or LLAMA_ARG_PORT=<n>
+#   --moe-cache-fit  size the cache from the VRAM that is free at startup, and
+#                    pin the experts in RAM (about 17 GB) for faster uploads
+qwen4() {
+    local REPLY LLAMA_MODEL="${LLAMA_MODEL:-}"
+    local -a reply
+    if [[ "${1:-}" == -m ]]; then LLAMA_MODEL="${2:?-m needs a .gguf file}"; shift 2; fi
+    _llama_moe_model && _llama_moe_check_gpu || return 1
+    _llama_moe_common_args
+    _llama_cpp_exec llama-server -m "$REPLY" "${reply[@]}" \
+        --port "${LLAMA_ARG_PORT:-8080}" --moe-cache-fit "$@"
+}
+
+# Usage: llama-moe-tune [-m <file.gguf>] [moe-cache-tune.py args...]
+# Runs the server 6 times (2 cache sizes x 3 CPU shares), predicts the speed of
+# other combinations and recommends the values for:
+#   --moe-cache-mib N        VRAM in MiB for the expert cache
+#   --moe-cache-cpu-share F  share (0 to 1) of the experts missing from the
+#                            cache that the CPU computes instead of uploading
+# Takes about 6 minutes. Close games and other GPU programs first.
+# Use about 500 MiB less than the recommended cache: the maximum can run out of
+# VRAM during generation.
+# Options:
+#   --max-mib N   largest cache to consider (default: what fits in free VRAM)
+#   --markdown    print Markdown tables
+#   --out DIR     where the runs are stored and reused (default:
+#                 ~/.cache/moe-cache-tune/<model>). Delete it to measure again. Use a
+#                 dedicated directory: the script empties it when the server
+#                 command changes
+llama-moe-tune() {
+    local REPLY out LLAMA_MODEL="${LLAMA_MODEL:-}"
+    local -a reply
+    if [[ "${1:-}" == -m ]]; then LLAMA_MODEL="${2:?-m needs a .gguf file}"; shift 2; fi
+    _llama_moe_model && _llama_moe_check_gpu || return 1
+    _llama_moe_common_args
+    out="${XDG_CACHE_HOME:-$HOME/.cache}/moe-cache-tune/${REPLY:t:r}"
+    mkdir -p "${out:h}"
+    _llama_cpp_exec python3 "$HOME/.local/lib/moe-cache-tune.py" --out "$out" "$@" -- \
+        llama-server -m "$REPLY" "${_LLAMA_MOE_FIXED_ARGS[@]}" "${reply[@]}"
+}
+
+# Usage: llama-moe-bench [-m <file.gguf>] [<cache-mib> [<cpu-share>]]
+# e.g. llama-moe-bench 6080 0
+# Prints the generation speed (tokens/s) of 3 chat answers per configuration:
+#   no-cache   llama.cpp defaults, without the MoE cache
+#   cache-fit  --moe-cache-fit, what qwen4 uses
+#   fixed      only with <cache-mib>: that --moe-cache-mib, and <cpu-share> as
+#              --moe-cache-cpu-share (default 0), e.g. from llama-moe-tune
+# Takes about 30 seconds per configuration.
+llama-moe-bench() {
+    local REPLY model LLAMA_MODEL="${LLAMA_MODEL:-}"
+    local -a reply common
+    if [[ "${1:-}" == -m ]]; then LLAMA_MODEL="${2:?-m needs a .gguf file}"; shift 2; fi
+    _llama_moe_model && _llama_moe_check_gpu || return 1
+    model="$REPLY"
+    _llama_moe_common_args
+    common=("${reply[@]}")
+    _llama_moe_bench_run no-cache "$model" "${common[@]}" || return 1
+    _llama_moe_bench_run cache-fit "$model" "${common[@]}" --moe-cache-fit || return 1
+    [[ -n "${1:-}" ]] || return 0
+    _llama_moe_bench_run fixed "$model" "${_LLAMA_MOE_FIXED_ARGS[@]}" "${common[@]}" \
+        --moe-cache-mib "$1" --moe-cache-cpu-share "${2:-0}"
+}
+
+# Print the first errors of a server log (a crash ends in a long backtrace)
+_llama_moe_log_errors() {
+    grep -m 5 -iE 'error|failed|out of memory|assert' "$1" >&2 || tail -n 5 "$1" >&2
+}
+
+# Usage: _llama_moe_bench_run <label> <model> [llama-server args...]
+# Starts a server on a free local port, times 3 answers and stops it.
+#   max_tokens    answer length; long enough for the cache to warm up
+#   seed          a different answer each time, the same in every configuration
+#   cache_prompt  false: process the prompt again for every answer
+_llama_moe_bench_run() {
+    setopt local_options no_monitor no_notify
+    local label="$1" model="$2" port pid log seed body answer speed
+    local -i waited=0
+    local -a speeds
+    shift 2
+    port="$(python3 -c 'import socket; s = socket.socket(); s.bind(("127.0.0.1", 0)); print(s.getsockname()[1])')" || return 1
+    log="$(mktemp)" || return 1
+    # Not _llama_cpp_exec: a function in the background runs in a subshell, and
+    # killing $! would leave the server running. mise replaces itself with it.
+    command mise exec "$_LLAMA_CPP_TOOL" -- llama-server -m "$model" --host 127.0.0.1 --port "$port" "$@" >"$log" 2>&1 &
+    pid=$!
+    {
+        until curl -sf -m 2 "http://127.0.0.1:$port/health" >/dev/null; do
+            if ! kill -0 "$pid" 2>/dev/null || (( ++waited > 120 )); then
+                print -u2 "$label: llama-server did not start:"
+                _llama_moe_log_errors "$log"
+                return 1
+            fi
+            sleep 1
+        done
+        for seed in 1 2 3; do
+            body='{"messages":[{"role":"user","content":"Explain step by step how a hash map works, then write a small implementation in Python with tests."}],"max_tokens":600,"cache_prompt":false,"seed":'$seed'}'
+            answer="$(curl -sf -m 180 -H 'Content-Type: application/json' -d "$body" "http://127.0.0.1:$port/v1/chat/completions")" &&
+                speed="$(python3 -c 'import json, sys; print("%.1f" % json.load(sys.stdin)["timings"]["predicted_per_second"])' <<<"$answer")" || {
+                print -u2 "$label: request failed:"
+                _llama_moe_log_errors "$log"
+                return 1
+            }
+            speeds+=("$speed")
+        done
+        printf '%-10s %s tokens/s\n' "$label" "${(j: / :)speeds}"
+    } always {
+        kill "$pid" 2>/dev/null
+        wait "$pid" 2>/dev/null
+        rm -f -- "$log"
+    }
+}

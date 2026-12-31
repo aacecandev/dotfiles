@@ -152,8 +152,9 @@ docker run -it --rm dotfiles   # already bootstrapped; opens zsh; exit removes i
 | `.config/nvim/` | Neovim config (LazyVim) |
 | `.config/git/config.tera` | Git config template (private values from `mise.local.toml`) |
 | `.config/git/ignore` | Global gitignore (patterns ignored in every repo) |
+| `.local/lib/moe-cache-tune.py` | llama.cpp MoE cache tuner, run by `llama-moe-tune` (deployed to `~/.local/lib`) |
 | `install.sh` | Entry point that installs mise and runs bootstrap |
 | `tests/` | End-to-end test runner (`run.sh`), in-container steps (`container.sh`), and post-install checks (`checks.sh`) |
-| `docs/` | Guides: private settings in `mise.local.toml`, `GITHUB_TOKEN` for the tests, Neovim shortcuts, GPU passthrough |
+| `docs/` | Guides: private settings in `mise.local.toml`, `GITHUB_TOKEN` for the tests, Neovim shortcuts, GPU passthrough, local LLM with llama.cpp |
 | `mise.local.toml.example` | Template to copy into the untracked `mise.local.toml` |
 | `logs/` | Test run logs and `errors.log` (git-ignored) |
