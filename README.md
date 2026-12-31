@@ -151,6 +151,7 @@ docker run -it --rm dotfiles   # already bootstrapped; opens zsh; exit removes i
 | `.config/zsh/completions/` | Bundled completion functions, added to `fpath` |
 | `.config/sheldon/plugins.toml` | Zsh plugins (sheldon), pinned to release tags |
 | `.config/starship/starship.toml` | Prompt theme |
+| `.config/intelli-shell/config.toml` | intelli-shell: AI models and prompts |
 | `.config/vim/.vimrc` | Vim config (vim-plug) |
 | `.config/nvim/` | Neovim config (LazyVim) |
 | `.config/git/config.tera` | Git config template (private values from `mise.local.toml`) |
